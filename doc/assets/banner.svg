@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="800" viewBox="0 0 2000 800">
+  <!-- The lettering of keel's banner. The name stands in the sky, and what
+       it does hangs under the waterline, as a keel does. -->
+  <text x="112" y="318" font-family="Avenir" font-weight="800" font-size="230" letter-spacing="-6" fill="#ffe3fe">keel</text>
+  <text x="120" y="470" font-family="Avenir" font-weight="400" font-size="40" fill="#e6f3ff">agent single-session long-duration</text>
+  <text x="120" y="524" font-family="Avenir" font-weight="400" font-size="40" fill="#e6f3ff">persistence and retrieval</text>
+</svg>

@@ -1,0 +1,25 @@
+# the test fixtures carry uuid-shaped ids on purpose: the transcript's
+# records are addressed by them.
+allow cmd/keel/weight_test.go uuids
+allow transcript/transcript_test.go uuids
+allow cmd/keel/stale_test.go uuids
+allow cmd/keel/follow_test.go uuids
+allow ledger/ledger_test.go uuids
+allow cmd/keel/seams_test.go uuids
+allow cmd/keel/digest_test.go uuids
+allow transcript/attachment_test.go uuids
+allow cmd/keel/wake_test.go uuids
+allow cmd/keel/handshake_test.go uuids
+allow cmd/keel/calls_test.go uuids
+allow digest/digest_test.go uuids
+
+# a codex thread's id is a uuid, and its fixtures carry one.
+allow transcript/codex_test.go uuids
+allow digest/codex_test.go uuids
+allow cmd/keel/live_session_test.go uuids
+
+# the agents' git addresses are made up, under a domain that is not one.
+allow homes/email_test.go emails
+allow cmd/keel/mutants_main_test.go uuids
+allow cmd/fence/main_test.go uuids
+allow cmd/keel/mutants_handshake_test.go uuids

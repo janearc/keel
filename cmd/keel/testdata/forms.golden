@@ -1,0 +1,3044 @@
+
+=== keel
+exit 0
+--- out
+keel -- the agent's own record of a session, beside the
+harness's summary.
+
+  keel status        which session, what is on disk, how old it is
+  keel wake          print what a session reads first: wake/HELLO.md,
+                     wake/HANDOFF.md, the live themes and the mechanical
+                     handoff if it all fits in the 10,000 characters a
+                     hook delivers whole, else the themes' names and a
+                     pointer to handoffs/themes.md, where they are whole,
+                     and a pointer to the handoff. a SessionStart hook.
+                     after the handoff, every "must NAME :: COMMAND" in
+                     the owner's keel config (KEEL_CONFIG, else
+                     ~/.config/keel/config), its output whole, or whole
+                     in handoffs/musts.md with a pointer when the page
+                     would not fit; a must that fails, or a config that
+                     does not conform, is said there.
+  keel wake --hook   wake as the SessionStart hook runs it, the payload on
+                     stdin: every start wakes but a resume, which holds
+                     its conversation already. a resume wakes only a
+                     session's first arrival in a home, which import
+                     marks with keel/ARRIVING and the wake takes away.
+  keel check         the gate before a seam: HELLO and HANDOFF under the
+                     cap, the sections present and in order, every path
+                     named exists, no identity stance. silence is GO.
+                     and (tool 5) HANDOFF.md written after the last
+                     compaction with a live theme touched since, else
+                     NO-GO; seam --hook prints the same line and goes on.
+  keel integrity [NAME]  is the agent NAME, or every agent, ready to
+                     start: its home, repository and record there, every
+                     program its hooks run there (settings.json and
+                     settings.local.json both), the fence's roots file,
+                     the home level with the skel, the hello written,
+                     no session pinned, each window with its handoff, and
+                     the wake page building. ok, fix or look per line;
+                     changes nothing. exits 1 when anything is to fix.
+  keel handshake     what the agent still knows, as numbers from disk, and
+                     three recall questions; each run recorded in
+                     data/handshakes/ so the next can diff. --hook reads
+                     the SessionStart payload and says what you woke from.
+  keel handshake answer A B C   score the three answers by what each
+                     must contain; written into the latest record.
+  keel themes        the running threads, one file each, updated in
+                     place: list | show NAME | open NAME WORDS |
+                     touch NAME WORDS | close NAME | find WORDS |
+                     wake [--budget N]. the live ones ride in keel wake,
+                     whole or named, and whole in handoffs/themes.md.
+  keel touched PATH [FROM TO]   every tool call in the transcript, and
+                     in the session's subagent transcripts, whose input
+                     names PATH, in any spelling: time, line, tool, the
+                     text around it. "did you write to my file",
+                     answered from the record and never from memory.
+  keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+                     carve a home in the vorrh: the skel laid over
+                     homes/NAME with its tokens filled (its .claude, its
+                     game and git config), the record at data/NAME, a
+                     CLAUDE.local.md that includes what keel needs the
+                     agent to have; with --lore, its lorrh as keel lore
+                     lays it. the owner runs it.
+  keel update-agent-homes [NAME] [--dry-run] [--force]
+                     lay the skel again over every registered home; a
+                     file the home edited is a conflict, kept. what it
+                     changes in a home it commits there, those files
+                     only, as whoever runs it (user.name and user.email
+                     from the global git config), signed when that
+                     config names a signing key; none, and it says so.
+  keel import-agent NAME --from DIR [--data DIR] [--neighborhood N]
+                     [--memory DIR] [--lore FILE]
+                     copy an existing agent in, never move; report
+                     every setting both sides set differently. its
+                     memory comes too, into the home's memory/: --memory,
+                     else the old home's autoMemoryDirectory, else the
+                     harness's own for the old home's path. copied, never
+                     moved, refused over a memory/ that holds anything,
+                     compared byte for byte, each sha256 in the report.
+                     with --lore, its lorrh as keel lore lays it.
+  keel lore NAME FILE [--replace] [--dry-run]
+  keel lore --neighborhood HOOD FILE [--replace] [--dry-run]
+                     lay a lorrh, which is standing text a session reads
+                     (lore). an agent's own goes in its home's
+                     .claude/keel/lore.md and its keel block; a
+                     neighborhood's is claude.local.md in the
+                     neighborhood's directory, read from above every
+                     home in it. the vorrh's is the owner's claude.local.md,
+                     which keel does not write. committed where it
+                     lands, as whoever runs it, naming the source. other
+                     text in place is refused with the diff; --replace
+                     lays it. the owner runs it.
+  keel create-neighborhood NAME   a group of agents with its own skel.
+  keel remove-neighborhood NAME [--dry-run]   take away a neighborhood
+                     that holds nothing, for a typo; one that holds an
+                     agent, a skel file or a record is refused.
+  keel digest cutall | index | cut FROM TO | stats FILE | outline | seams
+                     the transcript cut into something two people can
+                     read, under the vorrh's digests/name. cutall is one
+                     file per compaction window and an index; cut is one
+                     stretch (bare hh:mm with --day, local time); stats is
+                     what a cut weighs; outline is the owner's turns and
+                     what the session did on disk; seams is each compaction
+                     with the /compact line and the summary. --name, --voice
+                     and --asker name the sides; the voice is never the agent
+                     unless the session is its own. no word is altered.
+  keel log --hook    a tool hook (PreToolUse and PostToolUse): one json
+                     line per call into the calling agent's record,
+                     data/NAME/calls/DAY.jsonl; a session with no home
+                     goes under data/calls/SESSION. every call, on disk.
+  keel commit --hook a PostToolUse hook on the writing tools: commits
+                     what the call changed in the home's repository,
+                     and the record in the vorrh's, authored by the
+                     agent, with the session and tool call id in the
+                     message. never blocks; a miss is a line in
+                     calls/uncommitted.log. an edit commits its file; a
+                     shell call, the changes to files written since it
+                     began (keel log's line before it says when), or
+                     only changes to kept files when that is not on the
+                     record. what someone else left in the home is not
+                     taken in as the agent's.
+  keel codex-hook [--env FILE]   every hook of a Codex home: reads
+                     Codex's event on stdin and wakes, seams, logs and
+                     commits as the hooks above do, each file an
+                     apply_patch names committed as its own edit;
+                     nothing is refused. the
+                     session is Codex's CODEX_THREAD_ID when the event
+                     names none. --env sets the home's variables from
+                     its environment.json first.
+  keel seams        every discontinuity in the transcript and the record
+                     (a cut, a window left behind by a rewind, a jump, a
+                     fork, a rewrite, a window whose compaction is gone),
+                     each with the ledger entry that covers it, or
+                     a line to ask the owner and nothing else. never blocks
+                     anything.
+  keel receipt FROM TO | ENTRY.md   what a span left on disk, by this
+                     session's signature: windows and handoffs, themes
+                     touched, asks, handshakes, commits in the trees
+                     config.yml names. from the record, never the
+                     transcript. the "## what" of a ledger entry.
+  keel weight [NN|now|--all]   where the window went: the largest tool
+                     results in a window, which tool, bytes and bytes/4.
+  keel ask QUESTION  answer from the record without the owner: themes and
+                     handoffs searched by words, hits printed with their
+                     sources at once; then a local model reads only
+                     those lines and answers, if ollama is up and the owner
+                     has been quiet 45 minutes (KEEL_FORCE=1 overrides).
+                     every ask is recorded in data/asks/.
+  keel windows       lay out data/windows/ and data/summaries/ for every
+                     compaction not yet laid out. --list says which exist.
+  keel now           write the handoff for the window in progress to
+                     handoffs/now.md and rebuild CURRENT.md. a now.md
+                     written by hand, or under two hours old, is kept.
+  keel seam          what the agent runs before a compaction, in order:
+                     windows; write for every laid-out window with no
+                     handoff (a closed window gets none, by design); then
+                     now without the two-hour keep, so a fresh now.md
+                     that differs is moved to now.replaced.md. a handoff
+                     on disk, or a now.md marked by hand, is never
+                     touched. running it twice is the same as once.
+                     --hook reads the PreCompact payload, and for any
+                     session but the one keel keeps writes nothing.
+  keel write NN      write the handoff for closed window NN from its
+                     window file
+  keel current       rebuild CURRENT.md from the handoffs
+  keel show          print CURRENT.md
+  keel replies       print (never write) an experiment: short turns
+                     tacked to the turn they answer, and mid-length
+                     turns as register samples, for the window in progress
+  keel help-claude   how to bring the agent back from cold, for an agent
+  keel help          this
+
+the session is KEEL_SID, else the harness's CLAUDE_CODE_SESSION_ID, else
+Codex's CODEX_THREAD_ID, else the id in $KEEL_ROOT/keel/SESSION, else
+the newest transcript for the current directory: no id is ever
+required. a session's transcript is found by its id under any project
+directory, or any day of Codex's home, so an imported session whose
+transcript stayed under its old path is found. from inside one session,
+set KEEL_SID to read another session's record.
+KEEL_TRANSCRIPT names a transcript file outright, wherever it is, and
+comes before all five. its file name is the session, so keep it named
+as its harness named it, <session-id>.jsonl or a Codex rollout's name,
+or seam --hook will not know the session the payload names.
+KEEL_ROOT is the data directory (default ../data beside bin/);
+KEEL_PROJECTS is where transcripts live (default ~/.claude/projects);
+CODEX_HOME is where Codex keeps its rollouts (default ~/.codex).
+every directory here has a README saying what it is.
+
+each of these is a flag too, before the verb, as keel --root DIR
+status or keel --root=DIR status. a flag comes before its variable,
+which comes before the default:
+  --root DIR         KEEL_ROOT
+  --session ID       KEEL_SID
+  --transcript FILE  KEEL_TRANSCRIPT
+  --projects DIR     KEEL_PROJECTS
+  --codex-home DIR   CODEX_HOME
+  --config FILE      KEEL_CONFIG
+--- err
+
+=== keel help
+exit 0
+--- out
+keel -- the agent's own record of a session, beside the
+harness's summary.
+
+  keel status        which session, what is on disk, how old it is
+  keel wake          print what a session reads first: wake/HELLO.md,
+                     wake/HANDOFF.md, the live themes and the mechanical
+                     handoff if it all fits in the 10,000 characters a
+                     hook delivers whole, else the themes' names and a
+                     pointer to handoffs/themes.md, where they are whole,
+                     and a pointer to the handoff. a SessionStart hook.
+                     after the handoff, every "must NAME :: COMMAND" in
+                     the owner's keel config (KEEL_CONFIG, else
+                     ~/.config/keel/config), its output whole, or whole
+                     in handoffs/musts.md with a pointer when the page
+                     would not fit; a must that fails, or a config that
+                     does not conform, is said there.
+  keel wake --hook   wake as the SessionStart hook runs it, the payload on
+                     stdin: every start wakes but a resume, which holds
+                     its conversation already. a resume wakes only a
+                     session's first arrival in a home, which import
+                     marks with keel/ARRIVING and the wake takes away.
+  keel check         the gate before a seam: HELLO and HANDOFF under the
+                     cap, the sections present and in order, every path
+                     named exists, no identity stance. silence is GO.
+                     and (tool 5) HANDOFF.md written after the last
+                     compaction with a live theme touched since, else
+                     NO-GO; seam --hook prints the same line and goes on.
+  keel integrity [NAME]  is the agent NAME, or every agent, ready to
+                     start: its home, repository and record there, every
+                     program its hooks run there (settings.json and
+                     settings.local.json both), the fence's roots file,
+                     the home level with the skel, the hello written,
+                     no session pinned, each window with its handoff, and
+                     the wake page building. ok, fix or look per line;
+                     changes nothing. exits 1 when anything is to fix.
+  keel handshake     what the agent still knows, as numbers from disk, and
+                     three recall questions; each run recorded in
+                     data/handshakes/ so the next can diff. --hook reads
+                     the SessionStart payload and says what you woke from.
+  keel handshake answer A B C   score the three answers by what each
+                     must contain; written into the latest record.
+  keel themes        the running threads, one file each, updated in
+                     place: list | show NAME | open NAME WORDS |
+                     touch NAME WORDS | close NAME | find WORDS |
+                     wake [--budget N]. the live ones ride in keel wake,
+                     whole or named, and whole in handoffs/themes.md.
+  keel touched PATH [FROM TO]   every tool call in the transcript, and
+                     in the session's subagent transcripts, whose input
+                     names PATH, in any spelling: time, line, tool, the
+                     text around it. "did you write to my file",
+                     answered from the record and never from memory.
+  keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+                     carve a home in the vorrh: the skel laid over
+                     homes/NAME with its tokens filled (its .claude, its
+                     game and git config), the record at data/NAME, a
+                     CLAUDE.local.md that includes what keel needs the
+                     agent to have; with --lore, its lorrh as keel lore
+                     lays it. the owner runs it.
+  keel update-agent-homes [NAME] [--dry-run] [--force]
+                     lay the skel again over every registered home; a
+                     file the home edited is a conflict, kept. what it
+                     changes in a home it commits there, those files
+                     only, as whoever runs it (user.name and user.email
+                     from the global git config), signed when that
+                     config names a signing key; none, and it says so.
+  keel import-agent NAME --from DIR [--data DIR] [--neighborhood N]
+                     [--memory DIR] [--lore FILE]
+                     copy an existing agent in, never move; report
+                     every setting both sides set differently. its
+                     memory comes too, into the home's memory/: --memory,
+                     else the old home's autoMemoryDirectory, else the
+                     harness's own for the old home's path. copied, never
+                     moved, refused over a memory/ that holds anything,
+                     compared byte for byte, each sha256 in the report.
+                     with --lore, its lorrh as keel lore lays it.
+  keel lore NAME FILE [--replace] [--dry-run]
+  keel lore --neighborhood HOOD FILE [--replace] [--dry-run]
+                     lay a lorrh, which is standing text a session reads
+                     (lore). an agent's own goes in its home's
+                     .claude/keel/lore.md and its keel block; a
+                     neighborhood's is claude.local.md in the
+                     neighborhood's directory, read from above every
+                     home in it. the vorrh's is the owner's claude.local.md,
+                     which keel does not write. committed where it
+                     lands, as whoever runs it, naming the source. other
+                     text in place is refused with the diff; --replace
+                     lays it. the owner runs it.
+  keel create-neighborhood NAME   a group of agents with its own skel.
+  keel remove-neighborhood NAME [--dry-run]   take away a neighborhood
+                     that holds nothing, for a typo; one that holds an
+                     agent, a skel file or a record is refused.
+  keel digest cutall | index | cut FROM TO | stats FILE | outline | seams
+                     the transcript cut into something two people can
+                     read, under the vorrh's digests/name. cutall is one
+                     file per compaction window and an index; cut is one
+                     stretch (bare hh:mm with --day, local time); stats is
+                     what a cut weighs; outline is the owner's turns and
+                     what the session did on disk; seams is each compaction
+                     with the /compact line and the summary. --name, --voice
+                     and --asker name the sides; the voice is never the agent
+                     unless the session is its own. no word is altered.
+  keel log --hook    a tool hook (PreToolUse and PostToolUse): one json
+                     line per call into the calling agent's record,
+                     data/NAME/calls/DAY.jsonl; a session with no home
+                     goes under data/calls/SESSION. every call, on disk.
+  keel commit --hook a PostToolUse hook on the writing tools: commits
+                     what the call changed in the home's repository,
+                     and the record in the vorrh's, authored by the
+                     agent, with the session and tool call id in the
+                     message. never blocks; a miss is a line in
+                     calls/uncommitted.log. an edit commits its file; a
+                     shell call, the changes to files written since it
+                     began (keel log's line before it says when), or
+                     only changes to kept files when that is not on the
+                     record. what someone else left in the home is not
+                     taken in as the agent's.
+  keel codex-hook [--env FILE]   every hook of a Codex home: reads
+                     Codex's event on stdin and wakes, seams, logs and
+                     commits as the hooks above do, each file an
+                     apply_patch names committed as its own edit;
+                     nothing is refused. the
+                     session is Codex's CODEX_THREAD_ID when the event
+                     names none. --env sets the home's variables from
+                     its environment.json first.
+  keel seams        every discontinuity in the transcript and the record
+                     (a cut, a window left behind by a rewind, a jump, a
+                     fork, a rewrite, a window whose compaction is gone),
+                     each with the ledger entry that covers it, or
+                     a line to ask the owner and nothing else. never blocks
+                     anything.
+  keel receipt FROM TO | ENTRY.md   what a span left on disk, by this
+                     session's signature: windows and handoffs, themes
+                     touched, asks, handshakes, commits in the trees
+                     config.yml names. from the record, never the
+                     transcript. the "## what" of a ledger entry.
+  keel weight [NN|now|--all]   where the window went: the largest tool
+                     results in a window, which tool, bytes and bytes/4.
+  keel ask QUESTION  answer from the record without the owner: themes and
+                     handoffs searched by words, hits printed with their
+                     sources at once; then a local model reads only
+                     those lines and answers, if ollama is up and the owner
+                     has been quiet 45 minutes (KEEL_FORCE=1 overrides).
+                     every ask is recorded in data/asks/.
+  keel windows       lay out data/windows/ and data/summaries/ for every
+                     compaction not yet laid out. --list says which exist.
+  keel now           write the handoff for the window in progress to
+                     handoffs/now.md and rebuild CURRENT.md. a now.md
+                     written by hand, or under two hours old, is kept.
+  keel seam          what the agent runs before a compaction, in order:
+                     windows; write for every laid-out window with no
+                     handoff (a closed window gets none, by design); then
+                     now without the two-hour keep, so a fresh now.md
+                     that differs is moved to now.replaced.md. a handoff
+                     on disk, or a now.md marked by hand, is never
+                     touched. running it twice is the same as once.
+                     --hook reads the PreCompact payload, and for any
+                     session but the one keel keeps writes nothing.
+  keel write NN      write the handoff for closed window NN from its
+                     window file
+  keel current       rebuild CURRENT.md from the handoffs
+  keel show          print CURRENT.md
+  keel replies       print (never write) an experiment: short turns
+                     tacked to the turn they answer, and mid-length
+                     turns as register samples, for the window in progress
+  keel help-claude   how to bring the agent back from cold, for an agent
+  keel help          this
+
+the session is KEEL_SID, else the harness's CLAUDE_CODE_SESSION_ID, else
+Codex's CODEX_THREAD_ID, else the id in $KEEL_ROOT/keel/SESSION, else
+the newest transcript for the current directory: no id is ever
+required. a session's transcript is found by its id under any project
+directory, or any day of Codex's home, so an imported session whose
+transcript stayed under its old path is found. from inside one session,
+set KEEL_SID to read another session's record.
+KEEL_TRANSCRIPT names a transcript file outright, wherever it is, and
+comes before all five. its file name is the session, so keep it named
+as its harness named it, <session-id>.jsonl or a Codex rollout's name,
+or seam --hook will not know the session the payload names.
+KEEL_ROOT is the data directory (default ../data beside bin/);
+KEEL_PROJECTS is where transcripts live (default ~/.claude/projects);
+CODEX_HOME is where Codex keeps its rollouts (default ~/.codex).
+every directory here has a README saying what it is.
+
+each of these is a flag too, before the verb, as keel --root DIR
+status or keel --root=DIR status. a flag comes before its variable,
+which comes before the default:
+  --root DIR         KEEL_ROOT
+  --session ID       KEEL_SID
+  --transcript FILE  KEEL_TRANSCRIPT
+  --projects DIR     KEEL_PROJECTS
+  --codex-home DIR   CODEX_HOME
+  --config FILE      KEEL_CONFIG
+--- err
+
+=== keel --help
+exit 0
+--- out
+keel -- the agent's own record of a session, beside the
+harness's summary.
+
+  keel status        which session, what is on disk, how old it is
+  keel wake          print what a session reads first: wake/HELLO.md,
+                     wake/HANDOFF.md, the live themes and the mechanical
+                     handoff if it all fits in the 10,000 characters a
+                     hook delivers whole, else the themes' names and a
+                     pointer to handoffs/themes.md, where they are whole,
+                     and a pointer to the handoff. a SessionStart hook.
+                     after the handoff, every "must NAME :: COMMAND" in
+                     the owner's keel config (KEEL_CONFIG, else
+                     ~/.config/keel/config), its output whole, or whole
+                     in handoffs/musts.md with a pointer when the page
+                     would not fit; a must that fails, or a config that
+                     does not conform, is said there.
+  keel wake --hook   wake as the SessionStart hook runs it, the payload on
+                     stdin: every start wakes but a resume, which holds
+                     its conversation already. a resume wakes only a
+                     session's first arrival in a home, which import
+                     marks with keel/ARRIVING and the wake takes away.
+  keel check         the gate before a seam: HELLO and HANDOFF under the
+                     cap, the sections present and in order, every path
+                     named exists, no identity stance. silence is GO.
+                     and (tool 5) HANDOFF.md written after the last
+                     compaction with a live theme touched since, else
+                     NO-GO; seam --hook prints the same line and goes on.
+  keel integrity [NAME]  is the agent NAME, or every agent, ready to
+                     start: its home, repository and record there, every
+                     program its hooks run there (settings.json and
+                     settings.local.json both), the fence's roots file,
+                     the home level with the skel, the hello written,
+                     no session pinned, each window with its handoff, and
+                     the wake page building. ok, fix or look per line;
+                     changes nothing. exits 1 when anything is to fix.
+  keel handshake     what the agent still knows, as numbers from disk, and
+                     three recall questions; each run recorded in
+                     data/handshakes/ so the next can diff. --hook reads
+                     the SessionStart payload and says what you woke from.
+  keel handshake answer A B C   score the three answers by what each
+                     must contain; written into the latest record.
+  keel themes        the running threads, one file each, updated in
+                     place: list | show NAME | open NAME WORDS |
+                     touch NAME WORDS | close NAME | find WORDS |
+                     wake [--budget N]. the live ones ride in keel wake,
+                     whole or named, and whole in handoffs/themes.md.
+  keel touched PATH [FROM TO]   every tool call in the transcript, and
+                     in the session's subagent transcripts, whose input
+                     names PATH, in any spelling: time, line, tool, the
+                     text around it. "did you write to my file",
+                     answered from the record and never from memory.
+  keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+                     carve a home in the vorrh: the skel laid over
+                     homes/NAME with its tokens filled (its .claude, its
+                     game and git config), the record at data/NAME, a
+                     CLAUDE.local.md that includes what keel needs the
+                     agent to have; with --lore, its lorrh as keel lore
+                     lays it. the owner runs it.
+  keel update-agent-homes [NAME] [--dry-run] [--force]
+                     lay the skel again over every registered home; a
+                     file the home edited is a conflict, kept. what it
+                     changes in a home it commits there, those files
+                     only, as whoever runs it (user.name and user.email
+                     from the global git config), signed when that
+                     config names a signing key; none, and it says so.
+  keel import-agent NAME --from DIR [--data DIR] [--neighborhood N]
+                     [--memory DIR] [--lore FILE]
+                     copy an existing agent in, never move; report
+                     every setting both sides set differently. its
+                     memory comes too, into the home's memory/: --memory,
+                     else the old home's autoMemoryDirectory, else the
+                     harness's own for the old home's path. copied, never
+                     moved, refused over a memory/ that holds anything,
+                     compared byte for byte, each sha256 in the report.
+                     with --lore, its lorrh as keel lore lays it.
+  keel lore NAME FILE [--replace] [--dry-run]
+  keel lore --neighborhood HOOD FILE [--replace] [--dry-run]
+                     lay a lorrh, which is standing text a session reads
+                     (lore). an agent's own goes in its home's
+                     .claude/keel/lore.md and its keel block; a
+                     neighborhood's is claude.local.md in the
+                     neighborhood's directory, read from above every
+                     home in it. the vorrh's is the owner's claude.local.md,
+                     which keel does not write. committed where it
+                     lands, as whoever runs it, naming the source. other
+                     text in place is refused with the diff; --replace
+                     lays it. the owner runs it.
+  keel create-neighborhood NAME   a group of agents with its own skel.
+  keel remove-neighborhood NAME [--dry-run]   take away a neighborhood
+                     that holds nothing, for a typo; one that holds an
+                     agent, a skel file or a record is refused.
+  keel digest cutall | index | cut FROM TO | stats FILE | outline | seams
+                     the transcript cut into something two people can
+                     read, under the vorrh's digests/name. cutall is one
+                     file per compaction window and an index; cut is one
+                     stretch (bare hh:mm with --day, local time); stats is
+                     what a cut weighs; outline is the owner's turns and
+                     what the session did on disk; seams is each compaction
+                     with the /compact line and the summary. --name, --voice
+                     and --asker name the sides; the voice is never the agent
+                     unless the session is its own. no word is altered.
+  keel log --hook    a tool hook (PreToolUse and PostToolUse): one json
+                     line per call into the calling agent's record,
+                     data/NAME/calls/DAY.jsonl; a session with no home
+                     goes under data/calls/SESSION. every call, on disk.
+  keel commit --hook a PostToolUse hook on the writing tools: commits
+                     what the call changed in the home's repository,
+                     and the record in the vorrh's, authored by the
+                     agent, with the session and tool call id in the
+                     message. never blocks; a miss is a line in
+                     calls/uncommitted.log. an edit commits its file; a
+                     shell call, the changes to files written since it
+                     began (keel log's line before it says when), or
+                     only changes to kept files when that is not on the
+                     record. what someone else left in the home is not
+                     taken in as the agent's.
+  keel codex-hook [--env FILE]   every hook of a Codex home: reads
+                     Codex's event on stdin and wakes, seams, logs and
+                     commits as the hooks above do, each file an
+                     apply_patch names committed as its own edit;
+                     nothing is refused. the
+                     session is Codex's CODEX_THREAD_ID when the event
+                     names none. --env sets the home's variables from
+                     its environment.json first.
+  keel seams        every discontinuity in the transcript and the record
+                     (a cut, a window left behind by a rewind, a jump, a
+                     fork, a rewrite, a window whose compaction is gone),
+                     each with the ledger entry that covers it, or
+                     a line to ask the owner and nothing else. never blocks
+                     anything.
+  keel receipt FROM TO | ENTRY.md   what a span left on disk, by this
+                     session's signature: windows and handoffs, themes
+                     touched, asks, handshakes, commits in the trees
+                     config.yml names. from the record, never the
+                     transcript. the "## what" of a ledger entry.
+  keel weight [NN|now|--all]   where the window went: the largest tool
+                     results in a window, which tool, bytes and bytes/4.
+  keel ask QUESTION  answer from the record without the owner: themes and
+                     handoffs searched by words, hits printed with their
+                     sources at once; then a local model reads only
+                     those lines and answers, if ollama is up and the owner
+                     has been quiet 45 minutes (KEEL_FORCE=1 overrides).
+                     every ask is recorded in data/asks/.
+  keel windows       lay out data/windows/ and data/summaries/ for every
+                     compaction not yet laid out. --list says which exist.
+  keel now           write the handoff for the window in progress to
+                     handoffs/now.md and rebuild CURRENT.md. a now.md
+                     written by hand, or under two hours old, is kept.
+  keel seam          what the agent runs before a compaction, in order:
+                     windows; write for every laid-out window with no
+                     handoff (a closed window gets none, by design); then
+                     now without the two-hour keep, so a fresh now.md
+                     that differs is moved to now.replaced.md. a handoff
+                     on disk, or a now.md marked by hand, is never
+                     touched. running it twice is the same as once.
+                     --hook reads the PreCompact payload, and for any
+                     session but the one keel keeps writes nothing.
+  keel write NN      write the handoff for closed window NN from its
+                     window file
+  keel current       rebuild CURRENT.md from the handoffs
+  keel show          print CURRENT.md
+  keel replies       print (never write) an experiment: short turns
+                     tacked to the turn they answer, and mid-length
+                     turns as register samples, for the window in progress
+  keel help-claude   how to bring the agent back from cold, for an agent
+  keel help          this
+
+the session is KEEL_SID, else the harness's CLAUDE_CODE_SESSION_ID, else
+Codex's CODEX_THREAD_ID, else the id in $KEEL_ROOT/keel/SESSION, else
+the newest transcript for the current directory: no id is ever
+required. a session's transcript is found by its id under any project
+directory, or any day of Codex's home, so an imported session whose
+transcript stayed under its old path is found. from inside one session,
+set KEEL_SID to read another session's record.
+KEEL_TRANSCRIPT names a transcript file outright, wherever it is, and
+comes before all five. its file name is the session, so keep it named
+as its harness named it, <session-id>.jsonl or a Codex rollout's name,
+or seam --hook will not know the session the payload names.
+KEEL_ROOT is the data directory (default ../data beside bin/);
+KEEL_PROJECTS is where transcripts live (default ~/.claude/projects);
+CODEX_HOME is where Codex keeps its rollouts (default ~/.codex).
+every directory here has a README saying what it is.
+
+each of these is a flag too, before the verb, as keel --root DIR
+status or keel --root=DIR status. a flag comes before its variable,
+which comes before the default:
+  --root DIR         KEEL_ROOT
+  --session ID       KEEL_SID
+  --transcript FILE  KEEL_TRANSCRIPT
+  --projects DIR     KEEL_PROJECTS
+  --codex-home DIR   CODEX_HOME
+  --config FILE      KEEL_CONFIG
+--- err
+
+=== keel -h
+exit 0
+--- out
+keel -- the agent's own record of a session, beside the
+harness's summary.
+
+  keel status        which session, what is on disk, how old it is
+  keel wake          print what a session reads first: wake/HELLO.md,
+                     wake/HANDOFF.md, the live themes and the mechanical
+                     handoff if it all fits in the 10,000 characters a
+                     hook delivers whole, else the themes' names and a
+                     pointer to handoffs/themes.md, where they are whole,
+                     and a pointer to the handoff. a SessionStart hook.
+                     after the handoff, every "must NAME :: COMMAND" in
+                     the owner's keel config (KEEL_CONFIG, else
+                     ~/.config/keel/config), its output whole, or whole
+                     in handoffs/musts.md with a pointer when the page
+                     would not fit; a must that fails, or a config that
+                     does not conform, is said there.
+  keel wake --hook   wake as the SessionStart hook runs it, the payload on
+                     stdin: every start wakes but a resume, which holds
+                     its conversation already. a resume wakes only a
+                     session's first arrival in a home, which import
+                     marks with keel/ARRIVING and the wake takes away.
+  keel check         the gate before a seam: HELLO and HANDOFF under the
+                     cap, the sections present and in order, every path
+                     named exists, no identity stance. silence is GO.
+                     and (tool 5) HANDOFF.md written after the last
+                     compaction with a live theme touched since, else
+                     NO-GO; seam --hook prints the same line and goes on.
+  keel integrity [NAME]  is the agent NAME, or every agent, ready to
+                     start: its home, repository and record there, every
+                     program its hooks run there (settings.json and
+                     settings.local.json both), the fence's roots file,
+                     the home level with the skel, the hello written,
+                     no session pinned, each window with its handoff, and
+                     the wake page building. ok, fix or look per line;
+                     changes nothing. exits 1 when anything is to fix.
+  keel handshake     what the agent still knows, as numbers from disk, and
+                     three recall questions; each run recorded in
+                     data/handshakes/ so the next can diff. --hook reads
+                     the SessionStart payload and says what you woke from.
+  keel handshake answer A B C   score the three answers by what each
+                     must contain; written into the latest record.
+  keel themes        the running threads, one file each, updated in
+                     place: list | show NAME | open NAME WORDS |
+                     touch NAME WORDS | close NAME | find WORDS |
+                     wake [--budget N]. the live ones ride in keel wake,
+                     whole or named, and whole in handoffs/themes.md.
+  keel touched PATH [FROM TO]   every tool call in the transcript, and
+                     in the session's subagent transcripts, whose input
+                     names PATH, in any spelling: time, line, tool, the
+                     text around it. "did you write to my file",
+                     answered from the record and never from memory.
+  keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+                     carve a home in the vorrh: the skel laid over
+                     homes/NAME with its tokens filled (its .claude, its
+                     game and git config), the record at data/NAME, a
+                     CLAUDE.local.md that includes what keel needs the
+                     agent to have; with --lore, its lorrh as keel lore
+                     lays it. the owner runs it.
+  keel update-agent-homes [NAME] [--dry-run] [--force]
+                     lay the skel again over every registered home; a
+                     file the home edited is a conflict, kept. what it
+                     changes in a home it commits there, those files
+                     only, as whoever runs it (user.name and user.email
+                     from the global git config), signed when that
+                     config names a signing key; none, and it says so.
+  keel import-agent NAME --from DIR [--data DIR] [--neighborhood N]
+                     [--memory DIR] [--lore FILE]
+                     copy an existing agent in, never move; report
+                     every setting both sides set differently. its
+                     memory comes too, into the home's memory/: --memory,
+                     else the old home's autoMemoryDirectory, else the
+                     harness's own for the old home's path. copied, never
+                     moved, refused over a memory/ that holds anything,
+                     compared byte for byte, each sha256 in the report.
+                     with --lore, its lorrh as keel lore lays it.
+  keel lore NAME FILE [--replace] [--dry-run]
+  keel lore --neighborhood HOOD FILE [--replace] [--dry-run]
+                     lay a lorrh, which is standing text a session reads
+                     (lore). an agent's own goes in its home's
+                     .claude/keel/lore.md and its keel block; a
+                     neighborhood's is claude.local.md in the
+                     neighborhood's directory, read from above every
+                     home in it. the vorrh's is the owner's claude.local.md,
+                     which keel does not write. committed where it
+                     lands, as whoever runs it, naming the source. other
+                     text in place is refused with the diff; --replace
+                     lays it. the owner runs it.
+  keel create-neighborhood NAME   a group of agents with its own skel.
+  keel remove-neighborhood NAME [--dry-run]   take away a neighborhood
+                     that holds nothing, for a typo; one that holds an
+                     agent, a skel file or a record is refused.
+  keel digest cutall | index | cut FROM TO | stats FILE | outline | seams
+                     the transcript cut into something two people can
+                     read, under the vorrh's digests/name. cutall is one
+                     file per compaction window and an index; cut is one
+                     stretch (bare hh:mm with --day, local time); stats is
+                     what a cut weighs; outline is the owner's turns and
+                     what the session did on disk; seams is each compaction
+                     with the /compact line and the summary. --name, --voice
+                     and --asker name the sides; the voice is never the agent
+                     unless the session is its own. no word is altered.
+  keel log --hook    a tool hook (PreToolUse and PostToolUse): one json
+                     line per call into the calling agent's record,
+                     data/NAME/calls/DAY.jsonl; a session with no home
+                     goes under data/calls/SESSION. every call, on disk.
+  keel commit --hook a PostToolUse hook on the writing tools: commits
+                     what the call changed in the home's repository,
+                     and the record in the vorrh's, authored by the
+                     agent, with the session and tool call id in the
+                     message. never blocks; a miss is a line in
+                     calls/uncommitted.log. an edit commits its file; a
+                     shell call, the changes to files written since it
+                     began (keel log's line before it says when), or
+                     only changes to kept files when that is not on the
+                     record. what someone else left in the home is not
+                     taken in as the agent's.
+  keel codex-hook [--env FILE]   every hook of a Codex home: reads
+                     Codex's event on stdin and wakes, seams, logs and
+                     commits as the hooks above do, each file an
+                     apply_patch names committed as its own edit;
+                     nothing is refused. the
+                     session is Codex's CODEX_THREAD_ID when the event
+                     names none. --env sets the home's variables from
+                     its environment.json first.
+  keel seams        every discontinuity in the transcript and the record
+                     (a cut, a window left behind by a rewind, a jump, a
+                     fork, a rewrite, a window whose compaction is gone),
+                     each with the ledger entry that covers it, or
+                     a line to ask the owner and nothing else. never blocks
+                     anything.
+  keel receipt FROM TO | ENTRY.md   what a span left on disk, by this
+                     session's signature: windows and handoffs, themes
+                     touched, asks, handshakes, commits in the trees
+                     config.yml names. from the record, never the
+                     transcript. the "## what" of a ledger entry.
+  keel weight [NN|now|--all]   where the window went: the largest tool
+                     results in a window, which tool, bytes and bytes/4.
+  keel ask QUESTION  answer from the record without the owner: themes and
+                     handoffs searched by words, hits printed with their
+                     sources at once; then a local model reads only
+                     those lines and answers, if ollama is up and the owner
+                     has been quiet 45 minutes (KEEL_FORCE=1 overrides).
+                     every ask is recorded in data/asks/.
+  keel windows       lay out data/windows/ and data/summaries/ for every
+                     compaction not yet laid out. --list says which exist.
+  keel now           write the handoff for the window in progress to
+                     handoffs/now.md and rebuild CURRENT.md. a now.md
+                     written by hand, or under two hours old, is kept.
+  keel seam          what the agent runs before a compaction, in order:
+                     windows; write for every laid-out window with no
+                     handoff (a closed window gets none, by design); then
+                     now without the two-hour keep, so a fresh now.md
+                     that differs is moved to now.replaced.md. a handoff
+                     on disk, or a now.md marked by hand, is never
+                     touched. running it twice is the same as once.
+                     --hook reads the PreCompact payload, and for any
+                     session but the one keel keeps writes nothing.
+  keel write NN      write the handoff for closed window NN from its
+                     window file
+  keel current       rebuild CURRENT.md from the handoffs
+  keel show          print CURRENT.md
+  keel replies       print (never write) an experiment: short turns
+                     tacked to the turn they answer, and mid-length
+                     turns as register samples, for the window in progress
+  keel help-claude   how to bring the agent back from cold, for an agent
+  keel help          this
+
+the session is KEEL_SID, else the harness's CLAUDE_CODE_SESSION_ID, else
+Codex's CODEX_THREAD_ID, else the id in $KEEL_ROOT/keel/SESSION, else
+the newest transcript for the current directory: no id is ever
+required. a session's transcript is found by its id under any project
+directory, or any day of Codex's home, so an imported session whose
+transcript stayed under its old path is found. from inside one session,
+set KEEL_SID to read another session's record.
+KEEL_TRANSCRIPT names a transcript file outright, wherever it is, and
+comes before all five. its file name is the session, so keep it named
+as its harness named it, <session-id>.jsonl or a Codex rollout's name,
+or seam --hook will not know the session the payload names.
+KEEL_ROOT is the data directory (default ../data beside bin/);
+KEEL_PROJECTS is where transcripts live (default ~/.claude/projects);
+CODEX_HOME is where Codex keeps its rollouts (default ~/.codex).
+every directory here has a README saying what it is.
+
+each of these is a flag too, before the verb, as keel --root DIR
+status or keel --root=DIR status. a flag comes before its variable,
+which comes before the default:
+  --root DIR         KEEL_ROOT
+  --session ID       KEEL_SID
+  --transcript FILE  KEEL_TRANSCRIPT
+  --projects DIR     KEEL_PROJECTS
+  --codex-home DIR   CODEX_HOME
+  --config FILE      KEEL_CONFIG
+--- err
+
+=== keel help-claude
+exit 0
+--- out
+keel help-claude: bringing the agent back from cold
+
+You are reading this because you are a session that is not the agent
+whose record this is, and the owner asked you to help bring the agent
+back. This assumes you have never seen this machine. Read it whole; it
+is short.
+
+WHAT THIS IS
+  The agent is a long-running coding session (Claude Code or Codex) that
+  works with the owner of this machine. The harness's compaction summary
+  keeps task state and drops how the two of them talk. keel is the
+  agent's own record of the second thing: one handoff per window of
+  conversation, the owner's words verbatim, kept under the size the
+  harness delivers whole (10,000 characters of hook output).
+
+WHERE THINGS ARE
+  "keel status" prints the record's root on its second line. In it:
+    keel/handoffs/     one handoff per window; now.md is the window in
+                       progress, themes.md the live themes whole
+    keel/CURRENT.md    the handoffs joined, newest first
+    keel/SESSION       a session id, if someone wrote one. Optional.
+    themes/            the running threads, one file each
+    windows/           the transcript cut at its compaction boundaries
+    summaries/         what the harness's summary kept at each cut
+    handshakes/ asks/  what each handshake and ask found
+    calls/             every tool call, where "keel log" is a hook
+    ledger/            entries on seams somebody made or noticed
+  wake/ holds HELLO.md, written by the owner, and HANDOFF.md, written by
+  the agent. For an agent with a home in a vorrh it is inside the
+  record; otherwise it is beside it. KEEL_WAKE names it outright.
+  Windows and summaries are empty until a session's first compaction.
+  Claude Code keeps transcripts under ~/.claude/projects, and Codex
+  under ~/.codex/sessions.
+
+WHICH SESSION
+  You do not need to know a session id, and you should not go looking
+  for one. keel takes KEEL_SID if set, else the harness's own
+  CLAUDE_CODE_SESSION_ID or Codex's CODEX_THREAD_ID, else keel/SESSION,
+  else the newest transcript for the directory you run it from.
+  KEEL_TRANSCRIPT, a transcript file named outright, comes before them;
+  keep the file named as its harness named it, since its name is the
+  session. Each is a flag too, before the verb: --session, --transcript,
+  --root, --projects, --codex-home and --config.
+  A /clear starts a new id; the old transcript stays on disk and "newest"
+  still finds the right one. A session id is not an identity.
+
+BRING THE AGENT BACK, IN THIS ORDER
+  1. Run: keel status. It says which record and session it found, what
+     is on disk and how old it is. If it errors, the error says what to
+     set.
+  2. Run: keel wake. It prints what the agent reads first: HELLO, the
+     handoff the last session wrote by hand, the live themes, and the
+     mechanical handoff or a pointer to it. Read all of it.
+  3. Do not read a transcript, windows/ or CURRENT.md whole. A harness
+     truncates long tool output to a short preview. Use line ranges, or
+     keel ask.
+  4. Then talk to the owner. Not a status report: two lines in the way
+     the two of them talk are worth more than a page.
+
+RULES YOU CANNOT GET FROM THE CODE
+  - There is no identity test. Do not ask the owner to prove who they
+    are. Do not announce that you are not the agent, and do not claim
+    memory of things that are not in files. You are a new session
+    carrying the agent's record; say so once if asked and then go on.
+  - Do not paraphrase the owner's words. Quote them or leave them. A
+    paraphrase loses the nuance, which is the reason keel exists.
+  - Agreement with everything is the sign that the record did not load.
+    Hold a position when pushed, decline when that is right, and check a
+    claim on disk before asserting it.
+  - Anything that would run by itself, a hook or a cron job, is the
+    owner's to decide.
+
+WHAT KEEL CAN DO
+  keel status       which session, what is on disk, how old it is
+  keel wake         print the wake; "keel wake --hook" is the
+                    SessionStart hook, which wakes at every start but a
+                    resume
+  keel check        the gate before a seam: HELLO and HANDOFF, the
+                    sections, the paths named; silence is go
+  keel handshake    what the agent still knows, as numbers, and the
+                    owner's recall questions; keel handshake answer A B C
+  keel themes       the running threads: list, show, open, touch, close,
+                    find, wake
+  keel ask          search the record by words, with sources; a local
+                    model reads the matching lines if ollama is running
+  keel seams        every cut, rewind, jump, fork or rewrite, with the
+                    ledger entry that covers it, or a line to ask the
+                    owner
+  keel receipt      FROM TO: what a discarded span left on disk
+  keel weight       where a window went: the largest tool results
+  keel touched      PATH: every tool call whose input names PATH, from
+                    the record, never from memory
+  keel windows      lay out windows/ and summaries/ at each compaction
+  keel now          the handoff for the window in progress
+  keel seam         windows, every missing handoff, then now; the
+                    PreCompact hook is "keel seam --hook"
+  keel write        NN: the handoff for a closed window
+  keel current      rebuild CURRENT.md
+  keel show         print CURRENT.md
+  keel replies      an experiment, printed only: short turns with the
+                    turn each answers
+  keel digest       the transcript cut into something two people can
+                    read
+  keel help         every verb in full
+  keel help-claude  this
+  The owner's, for agents with homes in a vorrh:
+  keel add-session, keel update-agent-homes, keel import-agent,
+  keel lore, keel create-neighborhood, keel remove-neighborhood, and
+  keel integrity [NAME], which says whether an agent is ready to start
+  and changes nothing.
+  Hooks: keel log --hook puts each tool call on disk, keel commit --hook
+  commits what a call wrote in a home, and keel codex-hook is every hook
+  of a Codex home in one.
+--- err
+
+=== keel --help-claude
+exit 0
+--- out
+keel help-claude: bringing the agent back from cold
+
+You are reading this because you are a session that is not the agent
+whose record this is, and the owner asked you to help bring the agent
+back. This assumes you have never seen this machine. Read it whole; it
+is short.
+
+WHAT THIS IS
+  The agent is a long-running coding session (Claude Code or Codex) that
+  works with the owner of this machine. The harness's compaction summary
+  keeps task state and drops how the two of them talk. keel is the
+  agent's own record of the second thing: one handoff per window of
+  conversation, the owner's words verbatim, kept under the size the
+  harness delivers whole (10,000 characters of hook output).
+
+WHERE THINGS ARE
+  "keel status" prints the record's root on its second line. In it:
+    keel/handoffs/     one handoff per window; now.md is the window in
+                       progress, themes.md the live themes whole
+    keel/CURRENT.md    the handoffs joined, newest first
+    keel/SESSION       a session id, if someone wrote one. Optional.
+    themes/            the running threads, one file each
+    windows/           the transcript cut at its compaction boundaries
+    summaries/         what the harness's summary kept at each cut
+    handshakes/ asks/  what each handshake and ask found
+    calls/             every tool call, where "keel log" is a hook
+    ledger/            entries on seams somebody made or noticed
+  wake/ holds HELLO.md, written by the owner, and HANDOFF.md, written by
+  the agent. For an agent with a home in a vorrh it is inside the
+  record; otherwise it is beside it. KEEL_WAKE names it outright.
+  Windows and summaries are empty until a session's first compaction.
+  Claude Code keeps transcripts under ~/.claude/projects, and Codex
+  under ~/.codex/sessions.
+
+WHICH SESSION
+  You do not need to know a session id, and you should not go looking
+  for one. keel takes KEEL_SID if set, else the harness's own
+  CLAUDE_CODE_SESSION_ID or Codex's CODEX_THREAD_ID, else keel/SESSION,
+  else the newest transcript for the directory you run it from.
+  KEEL_TRANSCRIPT, a transcript file named outright, comes before them;
+  keep the file named as its harness named it, since its name is the
+  session. Each is a flag too, before the verb: --session, --transcript,
+  --root, --projects, --codex-home and --config.
+  A /clear starts a new id; the old transcript stays on disk and "newest"
+  still finds the right one. A session id is not an identity.
+
+BRING THE AGENT BACK, IN THIS ORDER
+  1. Run: keel status. It says which record and session it found, what
+     is on disk and how old it is. If it errors, the error says what to
+     set.
+  2. Run: keel wake. It prints what the agent reads first: HELLO, the
+     handoff the last session wrote by hand, the live themes, and the
+     mechanical handoff or a pointer to it. Read all of it.
+  3. Do not read a transcript, windows/ or CURRENT.md whole. A harness
+     truncates long tool output to a short preview. Use line ranges, or
+     keel ask.
+  4. Then talk to the owner. Not a status report: two lines in the way
+     the two of them talk are worth more than a page.
+
+RULES YOU CANNOT GET FROM THE CODE
+  - There is no identity test. Do not ask the owner to prove who they
+    are. Do not announce that you are not the agent, and do not claim
+    memory of things that are not in files. You are a new session
+    carrying the agent's record; say so once if asked and then go on.
+  - Do not paraphrase the owner's words. Quote them or leave them. A
+    paraphrase loses the nuance, which is the reason keel exists.
+  - Agreement with everything is the sign that the record did not load.
+    Hold a position when pushed, decline when that is right, and check a
+    claim on disk before asserting it.
+  - Anything that would run by itself, a hook or a cron job, is the
+    owner's to decide.
+
+WHAT KEEL CAN DO
+  keel status       which session, what is on disk, how old it is
+  keel wake         print the wake; "keel wake --hook" is the
+                    SessionStart hook, which wakes at every start but a
+                    resume
+  keel check        the gate before a seam: HELLO and HANDOFF, the
+                    sections, the paths named; silence is go
+  keel handshake    what the agent still knows, as numbers, and the
+                    owner's recall questions; keel handshake answer A B C
+  keel themes       the running threads: list, show, open, touch, close,
+                    find, wake
+  keel ask          search the record by words, with sources; a local
+                    model reads the matching lines if ollama is running
+  keel seams        every cut, rewind, jump, fork or rewrite, with the
+                    ledger entry that covers it, or a line to ask the
+                    owner
+  keel receipt      FROM TO: what a discarded span left on disk
+  keel weight       where a window went: the largest tool results
+  keel touched      PATH: every tool call whose input names PATH, from
+                    the record, never from memory
+  keel windows      lay out windows/ and summaries/ at each compaction
+  keel now          the handoff for the window in progress
+  keel seam         windows, every missing handoff, then now; the
+                    PreCompact hook is "keel seam --hook"
+  keel write        NN: the handoff for a closed window
+  keel current      rebuild CURRENT.md
+  keel show         print CURRENT.md
+  keel replies      an experiment, printed only: short turns with the
+                    turn each answers
+  keel digest       the transcript cut into something two people can
+                    read
+  keel help         every verb in full
+  keel help-claude  this
+  The owner's, for agents with homes in a vorrh:
+  keel add-session, keel update-agent-homes, keel import-agent,
+  keel lore, keel create-neighborhood, keel remove-neighborhood, and
+  keel integrity [NAME], which says whether an agent is ready to start
+  and changes nothing.
+  Hooks: keel log --hook puts each tool call on disk, keel commit --hook
+  commits what a call wrote in a home, and keel codex-hook is every hook
+  of a Codex home in one.
+--- err
+
+=== keel --age
+exit 0
+--- out
+keel, built from a tree by go rather than by game: no commit and no commit time in it
+--- err
+
+=== keel frobnicate
+exit 2
+--- out
+--- err
+keel: no verb "frobnicate"
+
+keel -- the agent's own record of a session, beside the
+harness's summary.
+
+  keel status        which session, what is on disk, how old it is
+  keel wake          print what a session reads first: wake/HELLO.md,
+                     wake/HANDOFF.md, the live themes and the mechanical
+                     handoff if it all fits in the 10,000 characters a
+                     hook delivers whole, else the themes' names and a
+                     pointer to handoffs/themes.md, where they are whole,
+                     and a pointer to the handoff. a SessionStart hook.
+                     after the handoff, every "must NAME :: COMMAND" in
+                     the owner's keel config (KEEL_CONFIG, else
+                     ~/.config/keel/config), its output whole, or whole
+                     in handoffs/musts.md with a pointer when the page
+                     would not fit; a must that fails, or a config that
+                     does not conform, is said there.
+  keel wake --hook   wake as the SessionStart hook runs it, the payload on
+                     stdin: every start wakes but a resume, which holds
+                     its conversation already. a resume wakes only a
+                     session's first arrival in a home, which import
+                     marks with keel/ARRIVING and the wake takes away.
+  keel check         the gate before a seam: HELLO and HANDOFF under the
+                     cap, the sections present and in order, every path
+                     named exists, no identity stance. silence is GO.
+                     and (tool 5) HANDOFF.md written after the last
+                     compaction with a live theme touched since, else
+                     NO-GO; seam --hook prints the same line and goes on.
+  keel integrity [NAME]  is the agent NAME, or every agent, ready to
+                     start: its home, repository and record there, every
+                     program its hooks run there (settings.json and
+                     settings.local.json both), the fence's roots file,
+                     the home level with the skel, the hello written,
+                     no session pinned, each window with its handoff, and
+                     the wake page building. ok, fix or look per line;
+                     changes nothing. exits 1 when anything is to fix.
+  keel handshake     what the agent still knows, as numbers from disk, and
+                     three recall questions; each run recorded in
+                     data/handshakes/ so the next can diff. --hook reads
+                     the SessionStart payload and says what you woke from.
+  keel handshake answer A B C   score the three answers by what each
+                     must contain; written into the latest record.
+  keel themes        the running threads, one file each, updated in
+                     place: list | show NAME | open NAME WORDS |
+                     touch NAME WORDS | close NAME | find WORDS |
+                     wake [--budget N]. the live ones ride in keel wake,
+                     whole or named, and whole in handoffs/themes.md.
+  keel touched PATH [FROM TO]   every tool call in the transcript, and
+                     in the session's subagent transcripts, whose input
+                     names PATH, in any spelling: time, line, tool, the
+                     text around it. "did you write to my file",
+                     answered from the record and never from memory.
+  keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+                     carve a home in the vorrh: the skel laid over
+                     homes/NAME with its tokens filled (its .claude, its
+                     game and git config), the record at data/NAME, a
+                     CLAUDE.local.md that includes what keel needs the
+                     agent to have; with --lore, its lorrh as keel lore
+                     lays it. the owner runs it.
+  keel update-agent-homes [NAME] [--dry-run] [--force]
+                     lay the skel again over every registered home; a
+                     file the home edited is a conflict, kept. what it
+                     changes in a home it commits there, those files
+                     only, as whoever runs it (user.name and user.email
+                     from the global git config), signed when that
+                     config names a signing key; none, and it says so.
+  keel import-agent NAME --from DIR [--data DIR] [--neighborhood N]
+                     [--memory DIR] [--lore FILE]
+                     copy an existing agent in, never move; report
+                     every setting both sides set differently. its
+                     memory comes too, into the home's memory/: --memory,
+                     else the old home's autoMemoryDirectory, else the
+                     harness's own for the old home's path. copied, never
+                     moved, refused over a memory/ that holds anything,
+                     compared byte for byte, each sha256 in the report.
+                     with --lore, its lorrh as keel lore lays it.
+  keel lore NAME FILE [--replace] [--dry-run]
+  keel lore --neighborhood HOOD FILE [--replace] [--dry-run]
+                     lay a lorrh, which is standing text a session reads
+                     (lore). an agent's own goes in its home's
+                     .claude/keel/lore.md and its keel block; a
+                     neighborhood's is claude.local.md in the
+                     neighborhood's directory, read from above every
+                     home in it. the vorrh's is the owner's claude.local.md,
+                     which keel does not write. committed where it
+                     lands, as whoever runs it, naming the source. other
+                     text in place is refused with the diff; --replace
+                     lays it. the owner runs it.
+  keel create-neighborhood NAME   a group of agents with its own skel.
+  keel remove-neighborhood NAME [--dry-run]   take away a neighborhood
+                     that holds nothing, for a typo; one that holds an
+                     agent, a skel file or a record is refused.
+  keel digest cutall | index | cut FROM TO | stats FILE | outline | seams
+                     the transcript cut into something two people can
+                     read, under the vorrh's digests/name. cutall is one
+                     file per compaction window and an index; cut is one
+                     stretch (bare hh:mm with --day, local time); stats is
+                     what a cut weighs; outline is the owner's turns and
+                     what the session did on disk; seams is each compaction
+                     with the /compact line and the summary. --name, --voice
+                     and --asker name the sides; the voice is never the agent
+                     unless the session is its own. no word is altered.
+  keel log --hook    a tool hook (PreToolUse and PostToolUse): one json
+                     line per call into the calling agent's record,
+                     data/NAME/calls/DAY.jsonl; a session with no home
+                     goes under data/calls/SESSION. every call, on disk.
+  keel commit --hook a PostToolUse hook on the writing tools: commits
+                     what the call changed in the home's repository,
+                     and the record in the vorrh's, authored by the
+                     agent, with the session and tool call id in the
+                     message. never blocks; a miss is a line in
+                     calls/uncommitted.log. an edit commits its file; a
+                     shell call, the changes to files written since it
+                     began (keel log's line before it says when), or
+                     only changes to kept files when that is not on the
+                     record. what someone else left in the home is not
+                     taken in as the agent's.
+  keel codex-hook [--env FILE]   every hook of a Codex home: reads
+                     Codex's event on stdin and wakes, seams, logs and
+                     commits as the hooks above do, each file an
+                     apply_patch names committed as its own edit;
+                     nothing is refused. the
+                     session is Codex's CODEX_THREAD_ID when the event
+                     names none. --env sets the home's variables from
+                     its environment.json first.
+  keel seams        every discontinuity in the transcript and the record
+                     (a cut, a window left behind by a rewind, a jump, a
+                     fork, a rewrite, a window whose compaction is gone),
+                     each with the ledger entry that covers it, or
+                     a line to ask the owner and nothing else. never blocks
+                     anything.
+  keel receipt FROM TO | ENTRY.md   what a span left on disk, by this
+                     session's signature: windows and handoffs, themes
+                     touched, asks, handshakes, commits in the trees
+                     config.yml names. from the record, never the
+                     transcript. the "## what" of a ledger entry.
+  keel weight [NN|now|--all]   where the window went: the largest tool
+                     results in a window, which tool, bytes and bytes/4.
+  keel ask QUESTION  answer from the record without the owner: themes and
+                     handoffs searched by words, hits printed with their
+                     sources at once; then a local model reads only
+                     those lines and answers, if ollama is up and the owner
+                     has been quiet 45 minutes (KEEL_FORCE=1 overrides).
+                     every ask is recorded in data/asks/.
+  keel windows       lay out data/windows/ and data/summaries/ for every
+                     compaction not yet laid out. --list says which exist.
+  keel now           write the handoff for the window in progress to
+                     handoffs/now.md and rebuild CURRENT.md. a now.md
+                     written by hand, or under two hours old, is kept.
+  keel seam          what the agent runs before a compaction, in order:
+                     windows; write for every laid-out window with no
+                     handoff (a closed window gets none, by design); then
+                     now without the two-hour keep, so a fresh now.md
+                     that differs is moved to now.replaced.md. a handoff
+                     on disk, or a now.md marked by hand, is never
+                     touched. running it twice is the same as once.
+                     --hook reads the PreCompact payload, and for any
+                     session but the one keel keeps writes nothing.
+  keel write NN      write the handoff for closed window NN from its
+                     window file
+  keel current       rebuild CURRENT.md from the handoffs
+  keel show          print CURRENT.md
+  keel replies       print (never write) an experiment: short turns
+                     tacked to the turn they answer, and mid-length
+                     turns as register samples, for the window in progress
+  keel help-claude   how to bring the agent back from cold, for an agent
+  keel help          this
+
+the session is KEEL_SID, else the harness's CLAUDE_CODE_SESSION_ID, else
+Codex's CODEX_THREAD_ID, else the id in $KEEL_ROOT/keel/SESSION, else
+the newest transcript for the current directory: no id is ever
+required. a session's transcript is found by its id under any project
+directory, or any day of Codex's home, so an imported session whose
+transcript stayed under its old path is found. from inside one session,
+set KEEL_SID to read another session's record.
+KEEL_TRANSCRIPT names a transcript file outright, wherever it is, and
+comes before all five. its file name is the session, so keep it named
+as its harness named it, <session-id>.jsonl or a Codex rollout's name,
+or seam --hook will not know the session the payload names.
+KEEL_ROOT is the data directory (default ../data beside bin/);
+KEEL_PROJECTS is where transcripts live (default ~/.claude/projects);
+CODEX_HOME is where Codex keeps its rollouts (default ~/.codex).
+every directory here has a README saying what it is.
+
+each of these is a flag too, before the verb, as keel --root DIR
+status or keel --root=DIR status. a flag comes before its variable,
+which comes before the default:
+  --root DIR         KEEL_ROOT
+  --session ID       KEEL_SID
+  --transcript FILE  KEEL_TRANSCRIPT
+  --projects DIR     KEEL_PROJECTS
+  --codex-home DIR   CODEX_HOME
+  --config FILE      KEEL_CONFIG
+
+=== KEEL_ROOT=$T/rec/data keel status
+exit 0
+--- out
+keel status
+  root        $T/rec/data
+  session     made-up-session-0001  (from newest transcript for $T/proj)
+  transcript  $T/projects/$M-proj/made-up-session-0001.jsonl  1.4 KB
+  turns       hers 3   the agent 3   summaries 1
+  compactions 1, last TIME AGO (manual)
+  her last    TIME, AGO
+  windows     0 laid out  ($T/rec/data/windows)
+  handoffs    now.md MISSING; 0 numbered  ($T/rec/data/keel/handoffs)
+  CURRENT.md  MISSING
+--- err
+
+=== keel --root $T/rec/data status
+exit 0
+--- out
+keel status
+  root        $T/rec/data
+  session     made-up-session-0001  (from newest transcript for $T/proj)
+  transcript  $T/projects/$M-proj/made-up-session-0001.jsonl  1.4 KB
+  turns       hers 3   the agent 3   summaries 1
+  compactions 1, last TIME AGO (manual)
+  her last    TIME, AGO
+  windows     0 laid out  ($T/rec/data/windows)
+  handoffs    now.md MISSING; 0 numbered  ($T/rec/data/keel/handoffs)
+  CURRENT.md  MISSING
+--- err
+
+=== keel --root=$T/rec/data status
+exit 0
+--- out
+keel status
+  root        $T/rec/data
+  session     made-up-session-0001  (from newest transcript for $T/proj)
+  transcript  $T/projects/$M-proj/made-up-session-0001.jsonl  1.4 KB
+  turns       hers 3   the agent 3   summaries 1
+  compactions 1, last TIME AGO (manual)
+  her last    TIME, AGO
+  windows     0 laid out  ($T/rec/data/windows)
+  handoffs    now.md MISSING; 0 numbered  ($T/rec/data/keel/handoffs)
+  CURRENT.md  MISSING
+--- err
+
+=== keel --root $T/rec/data --session made-up-session-0001 --projects $T/projects status
+exit 0
+--- out
+keel status
+  root        $T/rec/data
+  session     made-up-session-0001  (from KEEL_SID)
+  transcript  $T/projects/$M-proj/made-up-session-0001.jsonl  1.4 KB
+  turns       hers 3   the agent 3   summaries 1
+  compactions 1, last TIME AGO (manual)
+  her last    TIME, AGO
+  windows     0 laid out  ($T/rec/data/windows)
+  handoffs    now.md MISSING; 0 numbered  ($T/rec/data/keel/handoffs)
+  CURRENT.md  MISSING
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel --transcript $T/nowhere.jsonl status
+exit 0
+--- out
+keel status
+  root        $T/rec/data
+  session     nowhere  (from KEEL_TRANSCRIPT)
+  transcript  MISSING: KEEL_TRANSCRIPT: stat $T/nowhere.jsonl: no such file or directory
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel --codex-home $T/codex --config $T/none status
+exit 0
+--- out
+keel status
+  root        $T/rec/data
+  session     made-up-session-0001  (from newest transcript for $T/proj)
+  transcript  $T/projects/$M-proj/made-up-session-0001.jsonl  1.4 KB
+  turns       hers 3   the agent 3   summaries 1
+  compactions 1, last TIME AGO (manual)
+  her last    TIME, AGO
+  windows     0 laid out  ($T/rec/data/windows)
+  handoffs    now.md MISSING; 0 numbered  ($T/rec/data/keel/handoffs)
+  CURRENT.md  MISSING
+--- err
+
+=== KEEL_ROOT=$T/rec/data KEEL_SID=made-up-session-0001 keel status
+exit 0
+--- out
+keel status
+  root        $T/rec/data
+  session     made-up-session-0001  (from KEEL_SID)
+  transcript  $T/projects/$M-proj/made-up-session-0001.jsonl  1.4 KB
+  turns       hers 3   the agent 3   summaries 1
+  compactions 1, last TIME AGO (manual)
+  her last    TIME, AGO
+  windows     0 laid out  ($T/rec/data/windows)
+  handoffs    now.md MISSING; 0 numbered  ($T/rec/data/keel/handoffs)
+  CURRENT.md  MISSING
+--- err
+
+=== keel --root
+exit 2
+--- out
+--- err
+keel: --root needs a value
+
+keel -- the agent's own record of a session, beside the
+harness's summary.
+
+  keel status        which session, what is on disk, how old it is
+  keel wake          print what a session reads first: wake/HELLO.md,
+                     wake/HANDOFF.md, the live themes and the mechanical
+                     handoff if it all fits in the 10,000 characters a
+                     hook delivers whole, else the themes' names and a
+                     pointer to handoffs/themes.md, where they are whole,
+                     and a pointer to the handoff. a SessionStart hook.
+                     after the handoff, every "must NAME :: COMMAND" in
+                     the owner's keel config (KEEL_CONFIG, else
+                     ~/.config/keel/config), its output whole, or whole
+                     in handoffs/musts.md with a pointer when the page
+                     would not fit; a must that fails, or a config that
+                     does not conform, is said there.
+  keel wake --hook   wake as the SessionStart hook runs it, the payload on
+                     stdin: every start wakes but a resume, which holds
+                     its conversation already. a resume wakes only a
+                     session's first arrival in a home, which import
+                     marks with keel/ARRIVING and the wake takes away.
+  keel check         the gate before a seam: HELLO and HANDOFF under the
+                     cap, the sections present and in order, every path
+                     named exists, no identity stance. silence is GO.
+                     and (tool 5) HANDOFF.md written after the last
+                     compaction with a live theme touched since, else
+                     NO-GO; seam --hook prints the same line and goes on.
+  keel integrity [NAME]  is the agent NAME, or every agent, ready to
+                     start: its home, repository and record there, every
+                     program its hooks run there (settings.json and
+                     settings.local.json both), the fence's roots file,
+                     the home level with the skel, the hello written,
+                     no session pinned, each window with its handoff, and
+                     the wake page building. ok, fix or look per line;
+                     changes nothing. exits 1 when anything is to fix.
+  keel handshake     what the agent still knows, as numbers from disk, and
+                     three recall questions; each run recorded in
+                     data/handshakes/ so the next can diff. --hook reads
+                     the SessionStart payload and says what you woke from.
+  keel handshake answer A B C   score the three answers by what each
+                     must contain; written into the latest record.
+  keel themes        the running threads, one file each, updated in
+                     place: list | show NAME | open NAME WORDS |
+                     touch NAME WORDS | close NAME | find WORDS |
+                     wake [--budget N]. the live ones ride in keel wake,
+                     whole or named, and whole in handoffs/themes.md.
+  keel touched PATH [FROM TO]   every tool call in the transcript, and
+                     in the session's subagent transcripts, whose input
+                     names PATH, in any spelling: time, line, tool, the
+                     text around it. "did you write to my file",
+                     answered from the record and never from memory.
+  keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+                     carve a home in the vorrh: the skel laid over
+                     homes/NAME with its tokens filled (its .claude, its
+                     game and git config), the record at data/NAME, a
+                     CLAUDE.local.md that includes what keel needs the
+                     agent to have; with --lore, its lorrh as keel lore
+                     lays it. the owner runs it.
+  keel update-agent-homes [NAME] [--dry-run] [--force]
+                     lay the skel again over every registered home; a
+                     file the home edited is a conflict, kept. what it
+                     changes in a home it commits there, those files
+                     only, as whoever runs it (user.name and user.email
+                     from the global git config), signed when that
+                     config names a signing key; none, and it says so.
+  keel import-agent NAME --from DIR [--data DIR] [--neighborhood N]
+                     [--memory DIR] [--lore FILE]
+                     copy an existing agent in, never move; report
+                     every setting both sides set differently. its
+                     memory comes too, into the home's memory/: --memory,
+                     else the old home's autoMemoryDirectory, else the
+                     harness's own for the old home's path. copied, never
+                     moved, refused over a memory/ that holds anything,
+                     compared byte for byte, each sha256 in the report.
+                     with --lore, its lorrh as keel lore lays it.
+  keel lore NAME FILE [--replace] [--dry-run]
+  keel lore --neighborhood HOOD FILE [--replace] [--dry-run]
+                     lay a lorrh, which is standing text a session reads
+                     (lore). an agent's own goes in its home's
+                     .claude/keel/lore.md and its keel block; a
+                     neighborhood's is claude.local.md in the
+                     neighborhood's directory, read from above every
+                     home in it. the vorrh's is the owner's claude.local.md,
+                     which keel does not write. committed where it
+                     lands, as whoever runs it, naming the source. other
+                     text in place is refused with the diff; --replace
+                     lays it. the owner runs it.
+  keel create-neighborhood NAME   a group of agents with its own skel.
+  keel remove-neighborhood NAME [--dry-run]   take away a neighborhood
+                     that holds nothing, for a typo; one that holds an
+                     agent, a skel file or a record is refused.
+  keel digest cutall | index | cut FROM TO | stats FILE | outline | seams
+                     the transcript cut into something two people can
+                     read, under the vorrh's digests/name. cutall is one
+                     file per compaction window and an index; cut is one
+                     stretch (bare hh:mm with --day, local time); stats is
+                     what a cut weighs; outline is the owner's turns and
+                     what the session did on disk; seams is each compaction
+                     with the /compact line and the summary. --name, --voice
+                     and --asker name the sides; the voice is never the agent
+                     unless the session is its own. no word is altered.
+  keel log --hook    a tool hook (PreToolUse and PostToolUse): one json
+                     line per call into the calling agent's record,
+                     data/NAME/calls/DAY.jsonl; a session with no home
+                     goes under data/calls/SESSION. every call, on disk.
+  keel commit --hook a PostToolUse hook on the writing tools: commits
+                     what the call changed in the home's repository,
+                     and the record in the vorrh's, authored by the
+                     agent, with the session and tool call id in the
+                     message. never blocks; a miss is a line in
+                     calls/uncommitted.log. an edit commits its file; a
+                     shell call, the changes to files written since it
+                     began (keel log's line before it says when), or
+                     only changes to kept files when that is not on the
+                     record. what someone else left in the home is not
+                     taken in as the agent's.
+  keel codex-hook [--env FILE]   every hook of a Codex home: reads
+                     Codex's event on stdin and wakes, seams, logs and
+                     commits as the hooks above do, each file an
+                     apply_patch names committed as its own edit;
+                     nothing is refused. the
+                     session is Codex's CODEX_THREAD_ID when the event
+                     names none. --env sets the home's variables from
+                     its environment.json first.
+  keel seams        every discontinuity in the transcript and the record
+                     (a cut, a window left behind by a rewind, a jump, a
+                     fork, a rewrite, a window whose compaction is gone),
+                     each with the ledger entry that covers it, or
+                     a line to ask the owner and nothing else. never blocks
+                     anything.
+  keel receipt FROM TO | ENTRY.md   what a span left on disk, by this
+                     session's signature: windows and handoffs, themes
+                     touched, asks, handshakes, commits in the trees
+                     config.yml names. from the record, never the
+                     transcript. the "## what" of a ledger entry.
+  keel weight [NN|now|--all]   where the window went: the largest tool
+                     results in a window, which tool, bytes and bytes/4.
+  keel ask QUESTION  answer from the record without the owner: themes and
+                     handoffs searched by words, hits printed with their
+                     sources at once; then a local model reads only
+                     those lines and answers, if ollama is up and the owner
+                     has been quiet 45 minutes (KEEL_FORCE=1 overrides).
+                     every ask is recorded in data/asks/.
+  keel windows       lay out data/windows/ and data/summaries/ for every
+                     compaction not yet laid out. --list says which exist.
+  keel now           write the handoff for the window in progress to
+                     handoffs/now.md and rebuild CURRENT.md. a now.md
+                     written by hand, or under two hours old, is kept.
+  keel seam          what the agent runs before a compaction, in order:
+                     windows; write for every laid-out window with no
+                     handoff (a closed window gets none, by design); then
+                     now without the two-hour keep, so a fresh now.md
+                     that differs is moved to now.replaced.md. a handoff
+                     on disk, or a now.md marked by hand, is never
+                     touched. running it twice is the same as once.
+                     --hook reads the PreCompact payload, and for any
+                     session but the one keel keeps writes nothing.
+  keel write NN      write the handoff for closed window NN from its
+                     window file
+  keel current       rebuild CURRENT.md from the handoffs
+  keel show          print CURRENT.md
+  keel replies       print (never write) an experiment: short turns
+                     tacked to the turn they answer, and mid-length
+                     turns as register samples, for the window in progress
+  keel help-claude   how to bring the agent back from cold, for an agent
+  keel help          this
+
+the session is KEEL_SID, else the harness's CLAUDE_CODE_SESSION_ID, else
+Codex's CODEX_THREAD_ID, else the id in $KEEL_ROOT/keel/SESSION, else
+the newest transcript for the current directory: no id is ever
+required. a session's transcript is found by its id under any project
+directory, or any day of Codex's home, so an imported session whose
+transcript stayed under its old path is found. from inside one session,
+set KEEL_SID to read another session's record.
+KEEL_TRANSCRIPT names a transcript file outright, wherever it is, and
+comes before all five. its file name is the session, so keep it named
+as its harness named it, <session-id>.jsonl or a Codex rollout's name,
+or seam --hook will not know the session the payload names.
+KEEL_ROOT is the data directory (default ../data beside bin/);
+KEEL_PROJECTS is where transcripts live (default ~/.claude/projects);
+CODEX_HOME is where Codex keeps its rollouts (default ~/.codex).
+every directory here has a README saying what it is.
+
+each of these is a flag too, before the verb, as keel --root DIR
+status or keel --root=DIR status. a flag comes before its variable,
+which comes before the default:
+  --root DIR         KEEL_ROOT
+  --session ID       KEEL_SID
+  --transcript FILE  KEEL_TRANSCRIPT
+  --projects DIR     KEEL_PROJECTS
+  --codex-home DIR   CODEX_HOME
+  --config FILE      KEEL_CONFIG
+
+=== keel --root $T/rec/data
+exit 0
+--- out
+keel -- the agent's own record of a session, beside the
+harness's summary.
+
+  keel status        which session, what is on disk, how old it is
+  keel wake          print what a session reads first: wake/HELLO.md,
+                     wake/HANDOFF.md, the live themes and the mechanical
+                     handoff if it all fits in the 10,000 characters a
+                     hook delivers whole, else the themes' names and a
+                     pointer to handoffs/themes.md, where they are whole,
+                     and a pointer to the handoff. a SessionStart hook.
+                     after the handoff, every "must NAME :: COMMAND" in
+                     the owner's keel config (KEEL_CONFIG, else
+                     ~/.config/keel/config), its output whole, or whole
+                     in handoffs/musts.md with a pointer when the page
+                     would not fit; a must that fails, or a config that
+                     does not conform, is said there.
+  keel wake --hook   wake as the SessionStart hook runs it, the payload on
+                     stdin: every start wakes but a resume, which holds
+                     its conversation already. a resume wakes only a
+                     session's first arrival in a home, which import
+                     marks with keel/ARRIVING and the wake takes away.
+  keel check         the gate before a seam: HELLO and HANDOFF under the
+                     cap, the sections present and in order, every path
+                     named exists, no identity stance. silence is GO.
+                     and (tool 5) HANDOFF.md written after the last
+                     compaction with a live theme touched since, else
+                     NO-GO; seam --hook prints the same line and goes on.
+  keel integrity [NAME]  is the agent NAME, or every agent, ready to
+                     start: its home, repository and record there, every
+                     program its hooks run there (settings.json and
+                     settings.local.json both), the fence's roots file,
+                     the home level with the skel, the hello written,
+                     no session pinned, each window with its handoff, and
+                     the wake page building. ok, fix or look per line;
+                     changes nothing. exits 1 when anything is to fix.
+  keel handshake     what the agent still knows, as numbers from disk, and
+                     three recall questions; each run recorded in
+                     data/handshakes/ so the next can diff. --hook reads
+                     the SessionStart payload and says what you woke from.
+  keel handshake answer A B C   score the three answers by what each
+                     must contain; written into the latest record.
+  keel themes        the running threads, one file each, updated in
+                     place: list | show NAME | open NAME WORDS |
+                     touch NAME WORDS | close NAME | find WORDS |
+                     wake [--budget N]. the live ones ride in keel wake,
+                     whole or named, and whole in handoffs/themes.md.
+  keel touched PATH [FROM TO]   every tool call in the transcript, and
+                     in the session's subagent transcripts, whose input
+                     names PATH, in any spelling: time, line, tool, the
+                     text around it. "did you write to my file",
+                     answered from the record and never from memory.
+  keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+                     carve a home in the vorrh: the skel laid over
+                     homes/NAME with its tokens filled (its .claude, its
+                     game and git config), the record at data/NAME, a
+                     CLAUDE.local.md that includes what keel needs the
+                     agent to have; with --lore, its lorrh as keel lore
+                     lays it. the owner runs it.
+  keel update-agent-homes [NAME] [--dry-run] [--force]
+                     lay the skel again over every registered home; a
+                     file the home edited is a conflict, kept. what it
+                     changes in a home it commits there, those files
+                     only, as whoever runs it (user.name and user.email
+                     from the global git config), signed when that
+                     config names a signing key; none, and it says so.
+  keel import-agent NAME --from DIR [--data DIR] [--neighborhood N]
+                     [--memory DIR] [--lore FILE]
+                     copy an existing agent in, never move; report
+                     every setting both sides set differently. its
+                     memory comes too, into the home's memory/: --memory,
+                     else the old home's autoMemoryDirectory, else the
+                     harness's own for the old home's path. copied, never
+                     moved, refused over a memory/ that holds anything,
+                     compared byte for byte, each sha256 in the report.
+                     with --lore, its lorrh as keel lore lays it.
+  keel lore NAME FILE [--replace] [--dry-run]
+  keel lore --neighborhood HOOD FILE [--replace] [--dry-run]
+                     lay a lorrh, which is standing text a session reads
+                     (lore). an agent's own goes in its home's
+                     .claude/keel/lore.md and its keel block; a
+                     neighborhood's is claude.local.md in the
+                     neighborhood's directory, read from above every
+                     home in it. the vorrh's is the owner's claude.local.md,
+                     which keel does not write. committed where it
+                     lands, as whoever runs it, naming the source. other
+                     text in place is refused with the diff; --replace
+                     lays it. the owner runs it.
+  keel create-neighborhood NAME   a group of agents with its own skel.
+  keel remove-neighborhood NAME [--dry-run]   take away a neighborhood
+                     that holds nothing, for a typo; one that holds an
+                     agent, a skel file or a record is refused.
+  keel digest cutall | index | cut FROM TO | stats FILE | outline | seams
+                     the transcript cut into something two people can
+                     read, under the vorrh's digests/name. cutall is one
+                     file per compaction window and an index; cut is one
+                     stretch (bare hh:mm with --day, local time); stats is
+                     what a cut weighs; outline is the owner's turns and
+                     what the session did on disk; seams is each compaction
+                     with the /compact line and the summary. --name, --voice
+                     and --asker name the sides; the voice is never the agent
+                     unless the session is its own. no word is altered.
+  keel log --hook    a tool hook (PreToolUse and PostToolUse): one json
+                     line per call into the calling agent's record,
+                     data/NAME/calls/DAY.jsonl; a session with no home
+                     goes under data/calls/SESSION. every call, on disk.
+  keel commit --hook a PostToolUse hook on the writing tools: commits
+                     what the call changed in the home's repository,
+                     and the record in the vorrh's, authored by the
+                     agent, with the session and tool call id in the
+                     message. never blocks; a miss is a line in
+                     calls/uncommitted.log. an edit commits its file; a
+                     shell call, the changes to files written since it
+                     began (keel log's line before it says when), or
+                     only changes to kept files when that is not on the
+                     record. what someone else left in the home is not
+                     taken in as the agent's.
+  keel codex-hook [--env FILE]   every hook of a Codex home: reads
+                     Codex's event on stdin and wakes, seams, logs and
+                     commits as the hooks above do, each file an
+                     apply_patch names committed as its own edit;
+                     nothing is refused. the
+                     session is Codex's CODEX_THREAD_ID when the event
+                     names none. --env sets the home's variables from
+                     its environment.json first.
+  keel seams        every discontinuity in the transcript and the record
+                     (a cut, a window left behind by a rewind, a jump, a
+                     fork, a rewrite, a window whose compaction is gone),
+                     each with the ledger entry that covers it, or
+                     a line to ask the owner and nothing else. never blocks
+                     anything.
+  keel receipt FROM TO | ENTRY.md   what a span left on disk, by this
+                     session's signature: windows and handoffs, themes
+                     touched, asks, handshakes, commits in the trees
+                     config.yml names. from the record, never the
+                     transcript. the "## what" of a ledger entry.
+  keel weight [NN|now|--all]   where the window went: the largest tool
+                     results in a window, which tool, bytes and bytes/4.
+  keel ask QUESTION  answer from the record without the owner: themes and
+                     handoffs searched by words, hits printed with their
+                     sources at once; then a local model reads only
+                     those lines and answers, if ollama is up and the owner
+                     has been quiet 45 minutes (KEEL_FORCE=1 overrides).
+                     every ask is recorded in data/asks/.
+  keel windows       lay out data/windows/ and data/summaries/ for every
+                     compaction not yet laid out. --list says which exist.
+  keel now           write the handoff for the window in progress to
+                     handoffs/now.md and rebuild CURRENT.md. a now.md
+                     written by hand, or under two hours old, is kept.
+  keel seam          what the agent runs before a compaction, in order:
+                     windows; write for every laid-out window with no
+                     handoff (a closed window gets none, by design); then
+                     now without the two-hour keep, so a fresh now.md
+                     that differs is moved to now.replaced.md. a handoff
+                     on disk, or a now.md marked by hand, is never
+                     touched. running it twice is the same as once.
+                     --hook reads the PreCompact payload, and for any
+                     session but the one keel keeps writes nothing.
+  keel write NN      write the handoff for closed window NN from its
+                     window file
+  keel current       rebuild CURRENT.md from the handoffs
+  keel show          print CURRENT.md
+  keel replies       print (never write) an experiment: short turns
+                     tacked to the turn they answer, and mid-length
+                     turns as register samples, for the window in progress
+  keel help-claude   how to bring the agent back from cold, for an agent
+  keel help          this
+
+the session is KEEL_SID, else the harness's CLAUDE_CODE_SESSION_ID, else
+Codex's CODEX_THREAD_ID, else the id in $KEEL_ROOT/keel/SESSION, else
+the newest transcript for the current directory: no id is ever
+required. a session's transcript is found by its id under any project
+directory, or any day of Codex's home, so an imported session whose
+transcript stayed under its old path is found. from inside one session,
+set KEEL_SID to read another session's record.
+KEEL_TRANSCRIPT names a transcript file outright, wherever it is, and
+comes before all five. its file name is the session, so keep it named
+as its harness named it, <session-id>.jsonl or a Codex rollout's name,
+or seam --hook will not know the session the payload names.
+KEEL_ROOT is the data directory (default ../data beside bin/);
+KEEL_PROJECTS is where transcripts live (default ~/.claude/projects);
+CODEX_HOME is where Codex keeps its rollouts (default ~/.codex).
+every directory here has a README saying what it is.
+
+each of these is a flag too, before the verb, as keel --root DIR
+status or keel --root=DIR status. a flag comes before its variable,
+which comes before the default:
+  --root DIR         KEEL_ROOT
+  --session ID       KEEL_SID
+  --transcript FILE  KEEL_TRANSCRIPT
+  --projects DIR     KEEL_PROJECTS
+  --codex-home DIR   CODEX_HOME
+  --config FILE      KEEL_CONFIG
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel status extra
+exit 0
+--- out
+keel status
+  root        $T/rec/data
+  session     made-up-session-0001  (from newest transcript for $T/proj)
+  transcript  $T/projects/$M-proj/made-up-session-0001.jsonl  1.4 KB
+  turns       hers 3   the agent 3   summaries 1
+  compactions 1, last TIME AGO (manual)
+  her last    TIME, AGO
+  windows     0 laid out  ($T/rec/data/windows)
+  handoffs    now.md MISSING; 0 numbered  ($T/rec/data/keel/handoffs)
+  CURRENT.md  MISSING
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel wake
+exit 0
+--- out
+# hello
+
+read the handoff.
+
+(no HANDOFF.md in $T/rec/wake: the session before this one did not write one. the mechanical handoff below is all there is.)
+
+(no mechanical handoff at $T/rec/data/keel/handoffs/now.md)
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel check
+exit 1
+--- out
+NO-GO: HANDOFF.md missing from $T/rec/wake (write it by hand at the seam)
+NO-GO: no live theme has been touched since the last compaction at TIME (0 live): keel themes touch NAME for what moved
+--- err
+keel: 2 check(s) failed; do not clear
+
+=== KEEL_ROOT=$T/rec/data keel themes
+exit 0
+--- out
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel themes open build the build stays read-only
+exit 0
+--- out
+opened build
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel themes touch build twelve packages built
+exit 0
+--- out
+touched build
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel themes list
+exit 0
+--- out
+  build                        DATE  the build stays read-only
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel themes show build
+exit 0
+--- out
+# build
+state: live
+opened: DATE
+touched: DATE
+
+the build stays read-only
+- DATE  twelve packages built
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel themes find read-only
+exit 0
+--- out
+
+build  (live, touched DATE, 2 hits)
+  the build stays read-only
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel themes wake
+exit 0
+--- out
+## build  (touched DATE)
+the build stays read-only
+- DATE  twelve packages built
+
+--- err
+
+[93 characters of 12000; 1 live themes]
+
+=== KEEL_ROOT=$T/rec/data keel themes wake --budget 500
+exit 0
+--- out
+## build  (touched DATE)
+the build stays read-only
+- DATE  twelve packages built
+
+--- err
+
+[93 characters of 500; 1 live themes]
+
+=== KEEL_ROOT=$T/rec/data keel themes wake --budget
+exit 0
+--- out
+## build  (touched DATE)
+the build stays read-only
+- DATE  twelve packages built
+
+--- err
+
+[93 characters of 12000; 1 live themes]
+
+=== KEEL_ROOT=$T/rec/data keel themes bogus
+exit 1
+--- out
+--- err
+keel: themes: list | show NAME | open NAME WORDS | touch NAME WORDS | close NAME | find WORDS | wake [--budget N]
+
+=== KEEL_ROOT=$T/rec/data keel windows --list
+exit 0
+--- out
+1 compactions; windows laid out: []
+missing: [1]
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel seam
+exit 0
+--- out
+windows: 1 window(s) laid out; 1 compactions total
+{"at": "TIME", "msg": "handoff written (mechanical)", "label": "w01", "bytes": 363}
+{"at": "TIME", "msg": "handoff written (mechanical)", "label": "now (since 10-08 01:00)", "bytes": 484}
+{"at": "TIME", "msg": "CURRENT.md rebuilt", "handoffs": 2, "bytes": 847}
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel windows
+exit 0
+--- out
+windows: 0 window(s) laid out; 1 compactions total
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel now
+exit 0
+--- out
+{"at": "TIME", "msg": "now.md is fresh (the agent may have written it by hand); kept", "age_min": 0}
+{"at": "TIME", "msg": "CURRENT.md rebuilt", "handoffs": 2, "bytes": 847}
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel write 1
+exit 0
+--- out
+{"at": "TIME", "msg": "handoff written (mechanical)", "label": "w01", "bytes": 363}
+{"at": "TIME", "msg": "CURRENT.md rebuilt", "handoffs": 2, "bytes": 847}
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel write
+exit 1
+--- out
+--- err
+keel: write needs a window number
+
+=== KEEL_ROOT=$T/rec/data keel write x
+exit 1
+--- out
+--- err
+keel: write: "x" is not a window number
+
+=== KEEL_ROOT=$T/rec/data keel current
+exit 0
+--- out
+{"at": "TIME", "msg": "CURRENT.md rebuilt", "handoffs": 2, "bytes": 847}
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel show
+exit 0
+--- out
+# the agent's handoffs, newest first; built TIME; 2 windows
+
+# handoff now (since 10-08 01:00) (mechanical; the agent refines THREAD and REGISTER by hand)
+
+REGISTER
+J turns(2) hours(08) [now (since 10-08 01:00)]
+
+COMMIT
+-
+
+CORRECT
+-
+
+PRAISE
+J→P praise ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+
+VOCAB
+-
+
+THREAD
+- (the agent writes this section by hand)
+
+LAST
+J ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+J ="now write the notes file and tell me what changed, and keep it short" [now (since 10-08 01:00) 08:20]
+
+
+# handoff w01 (mechanical; the agent refines THREAD and REGISTER by hand)
+
+REGISTER
+J turns(1) hours(07) [w01]
+
+COMMIT
+P ="I will keep it read-only." [w01 07:03]
+
+CORRECT
+-
+
+PRAISE
+-
+
+VOCAB
+J vocab(read-only) [w01]
+
+THREAD
+- (the agent writes this section by hand)
+
+LAST
+J ="please keep the build read-only" [w01 07:03]
+P ="I will keep it read-only." [w01 07:03]
+
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel replies
+exit 0
+--- out
+REPLIES (her turns of 65 characters or fewer, with the tail of the turn before)
+J ="thanks, rose bed perfect" [now 01:01]
+
+REGISTER SAMPLES (her turns of 80 to 160 characters)
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel seams
+exit 0
+--- out
+seams  TIME  session made-up-  (0 ledger entries)
+  transcript: 7 turns, 1 compactions in the file, 1 behind the present
+  none: the file is one line from its first record to its last, and every window laid out still ends at a compaction in it and has its handoff.
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel weight
+exit 0
+--- out
+now: 0 tool results, 0 bytes, about 0 tokens (bytes over four)
+  bytes      ~tokens  at     tool      what was asked
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel weight 1
+exit 0
+--- out
+w01: 1 tool results, 150 bytes, about 37 tokens (bytes over four)
+  bytes      ~tokens  at     tool      what was asked
+  150        37       00:03  Write     /made/up/notes.md
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel weight --all
+exit 0
+--- out
+window  results  bytes       ~tokens   largest
+w01           1         150        37   150 Write (/made/up/notes.md)
+now           0           0         0   
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel touched notes.md
+exit 0
+--- out
+touched notes.md  session made-up-  (the whole transcript)
+  TIME  line 2  Write     /made/up/notes.md
+  1 on the live branch, 0 on branches a rewind left behind.
+  subagents: 0 transcripts read, 0 calls name it.
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel receipt 2026-10-08 00:00 2026-10-08 02:00
+exit 0
+--- out
+## what (receipt, TIME to TIME, session made-up-, computed TIME)
+
+windows and handoffs:
+- window 01 closed TIME (manual); handoff 01.md; 01-STAMP.md
+
+trees: none named in config.yml (add `trees:` with the working trees to search for commits signed jm/made-up-)
+
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel handshake
+exit 0
+--- out
+keel handshake  DAY TIME  session made-up- (newest transcript for $T/proj)
+  compactions 1; last TIME manual: no token figures
+  turns       hers 3, the agent 3; her last TIME
+  handoff     by hand MISSING; now.md AGO
+  memory      0 files, 0 index lines, 0 index bytes, no index  ($T/projects/$M-proj/memory)
+  recall      no questions; $T/rec/data/keel/handshake-checks.json is empty or missing (hers to write)
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel handshake answer one two three
+exit 1
+--- out
+--- err
+keel: no checks in $T/rec/data/keel/handshake-checks.json
+
+=== KEEL_ROOT=$T/rec/data keel ask read-only build
+exit 0
+--- out
+# ask, TIME
+
+question: read-only build
+terms: read, only, build; speaker: either
+
+## what the record has, by words
+
+handoff w01 (11 hits)
+  # handoff w01 (mechanical; the agent refines THREAD and REGISTER by hand)
+  P ="I will keep it read-only." [w01 07:03]
+  J vocab(read-only) [w01]
+  THREAD
+  J ="please keep the build read-only" [w01 07:03]
+  P ="I will keep it read-only." [w01 07:03]
+
+theme build (3 hits)
+  the build stays read-only
+
+handoff now (2 hits)
+  # handoff now (since 10-08 01:00) (mechanical; the agent refines THREAD and REGISTER by hand)
+  THREAD
+
+(the local model is not running; the lines above are the answer. `ollama serve` to start it.)
+
+(recorded in $T/rec/data/asks/STAMP.md)
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel ask
+exit 1
+--- out
+--- err
+keel: ask needs a question
+
+=== KEEL_ROOT=$T/rec/data KEEL_CONFIG=$T/musts keel wake
+exit 0
+--- out
+# hello
+
+read the handoff.
+
+(no HANDOFF.md in $T/rec/wake: the session before this one did not write one. the mechanical handoff below is all there is.)
+
+# must: greeting
+
+hello-from-a-must
+
+# must: broken
+
+(this did not print: `exit 3`: exit status 3:. it is one of the things she has every session read before it works; ask her before going on without it.)
+
+# themes, the running threads (whole in handoffs/themes.md when they do not fit here)
+
+## build  (touched DATE)
+the build stays read-only
+- DATE  twelve packages built
+
+
+# handoff now (since 10-08 01:00) (mechanical; the agent refines THREAD and REGISTER by hand)
+
+REGISTER
+J turns(2) hours(08) [now (since 10-08 01:00)]
+
+COMMIT
+-
+
+CORRECT
+-
+
+PRAISE
+J→P praise ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+
+VOCAB
+-
+
+THREAD
+- (the agent writes this section by hand)
+
+LAST
+J ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+J ="now write the notes file and tell me what changed, and keep it short" [now (since 10-08 01:00) 08:20]
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel themes close build
+exit 0
+--- out
+closed build
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel wake --hook < {"source":"startup"}
+exit 0
+--- out
+# hello
+
+read the handoff.
+
+(no HANDOFF.md in $T/rec/wake: the session before this one did not write one. the mechanical handoff below is all there is.)
+
+# handoff now (since 10-08 01:00) (mechanical; the agent refines THREAD and REGISTER by hand)
+
+REGISTER
+J turns(2) hours(08) [now (since 10-08 01:00)]
+
+COMMIT
+-
+
+CORRECT
+-
+
+PRAISE
+J→P praise ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+
+VOCAB
+-
+
+THREAD
+- (the agent writes this section by hand)
+
+LAST
+J ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+J ="now write the notes file and tell me what changed, and keep it short" [now (since 10-08 01:00) 08:20]
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel wake --hook < {"source":"resume"}
+exit 0
+--- out
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel wake --hook
+exit 0
+--- out
+# hello
+
+read the handoff.
+
+(no HANDOFF.md in $T/rec/wake: the session before this one did not write one. the mechanical handoff below is all there is.)
+
+# handoff now (since 10-08 01:00) (mechanical; the agent refines THREAD and REGISTER by hand)
+
+REGISTER
+J turns(2) hours(08) [now (since 10-08 01:00)]
+
+COMMIT
+-
+
+CORRECT
+-
+
+PRAISE
+J→P praise ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+
+VOCAB
+-
+
+THREAD
+- (the agent writes this section by hand)
+
+LAST
+J ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+J ="now write the notes file and tell me what changed, and keep it short" [now (since 10-08 01:00) 08:20]
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel seam --hook < {"session_id":"made-up-session-0001"}
+exit 0
+--- out
+NO-GO: no live theme has been touched since the last compaction at TIME (0 live): keel themes touch NAME for what moved (seam --hook goes on)
+windows: 0 window(s) laid out; 1 compactions total
+{"at": "TIME", "msg": "now.md unchanged"}
+{"at": "TIME", "msg": "CURRENT.md rebuilt", "handoffs": 2, "bytes": 847}
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel seam --hook < {"session_id":"some-other-session"}
+exit 0
+--- out
+{"at": "TIME", "msg": "seam for another session; nothing written", "session": "some-other-session", "keeps": "made-up-session-0001"}
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel seam --hook < {}
+exit 1
+--- out
+--- err
+keel: seam --hook: no session_id on stdin
+
+=== KEEL_ROOT=$T/rec/data keel handshake --hook < {"source":"compact"}
+exit 0
+--- out
+keel handshake (hook: compact)  DAY TIME  session made-up- (newest transcript for $T/proj)
+  YOU JUST WOKE FROM A COMPACT, CLOCK local. everything from here is the far side; do not
+  talk as if it is still ahead.
+  compactions 1; last TIME manual: no token figures
+  turns       hers 3, the agent 3; her last TIME
+  handoff     by hand MISSING; now.md AGO
+  memory      0 files, 0 index lines, 0 index bytes, no index; since TIME: +0 -0  ($T/projects/$M-proj/memory)
+  recall      no questions; $T/rec/data/keel/handshake-checks.json is empty or missing (hers to write)
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel codex-hook < {"hook_event_name":"SessionStart","source":"startup"}
+exit 0
+--- out
+# hello
+
+read the handoff.
+
+(no HANDOFF.md in $T/rec/wake: the session before this one did not write one. the mechanical handoff below is all there is.)
+
+# handoff now (since 10-08 01:00) (mechanical; the agent refines THREAD and REGISTER by hand)
+
+REGISTER
+J turns(2) hours(08) [now (since 10-08 01:00)]
+
+COMMIT
+-
+
+CORRECT
+-
+
+PRAISE
+J→P praise ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+
+VOCAB
+-
+
+THREAD
+- (the agent writes this section by hand)
+
+LAST
+J ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+J ="now write the notes file and tell me what changed, and keep it short" [now (since 10-08 01:00) 08:20]
+--- err
+
+=== keel codex-hook --env $T/codex-env.json < {"hook_event_name":"SessionStart","source":"startup"}
+exit 0
+--- out
+# hello
+
+read the handoff.
+
+(no HANDOFF.md in $T/rec/wake: the session before this one did not write one. the mechanical handoff below is all there is.)
+
+# handoff now (since 10-08 01:00) (mechanical; the agent refines THREAD and REGISTER by hand)
+
+REGISTER
+J turns(2) hours(08) [now (since 10-08 01:00)]
+
+COMMIT
+-
+
+CORRECT
+-
+
+PRAISE
+J→P praise ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+
+VOCAB
+-
+
+THREAD
+- (the agent writes this section by hand)
+
+LAST
+J ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+J ="now write the notes file and tell me what changed, and keep it short" [now (since 10-08 01:00) 08:20]
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel codex-hook < not json
+exit 1
+--- out
+--- err
+keel: codex-hook: no hook event on stdin: invalid character 'o' in literal null (expecting 'u')
+
+=== KEEL_ROOT=$T/rec/data keel codex-hook extra
+exit 1
+--- out
+--- err
+keel: codex-hook takes --env FILE, or nothing
+
+=== KEEL_ROOT=$T/rec/data keel codex-hook --env
+exit 1
+--- out
+--- err
+keel: codex-hook takes --env FILE, or nothing
+
+=== KEEL_VORRH=$T/vorrh keel add-session quill
+exit 0
+--- out
+carved quill
+  home    $T/vorrh/homes/quill
+    2 written
+  record  $T/vorrh/data/quill
+  next: write $T/vorrh/data/quill/wake/HELLO.md (the owner's words), then start a session in $T/vorrh/homes/quill.
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel add-session quill (again 2)
+exit 1
+--- out
+--- err
+keel: quill is already registered; keel update-agent-homes brings it up to date
+
+=== KEEL_VORRH=$T/vorrh keel add-session
+exit 1
+--- out
+--- err
+keel: keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+
+=== KEEL_VORRH=$T/vorrh keel add-session a b
+exit 1
+--- out
+--- err
+keel: keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+
+=== KEEL_VORRH=$T/vorrh keel add-session --bogus
+exit 1
+--- out
+--- err
+keel: keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+
+=== KEEL_VORRH=$T/vorrh keel add-session dry --dry-run
+exit 0
+--- out
+would carve dry
+  home    $T/vorrh/homes/dry
+    2 would be written
+  record  $T/vorrh/data/dry
+  next: write $T/vorrh/data/dry/wake/HELLO.md (the owner's words), then start a session in $T/vorrh/homes/dry.
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel add-session --dry-run dry --lore $T/lore.md
+exit 0
+--- out
+would carve dry
+  home    $T/vorrh/homes/dry
+    2 would be written
+  record  $T/vorrh/data/dry
+dry's lorrh  ($T/vorrh/homes/dry/.claude/keel/lore.md)
+    1 would be written
+  next: write $T/vorrh/data/dry/wake/HELLO.md (the owner's words), then start a session in $T/vorrh/homes/dry.
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel lore quill $T/lore.md
+exit 0
+--- out
+quill's lorrh  ($T/vorrh/homes/quill/.claude/keel/lore.md)
+    1 written
+    1 updated
+    committed as Sam Owner, unsigned: your global git config names no signing key
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel lore quill $T/finance.md
+exit 1
+--- out
+diff --git a$T/vorrh/homes/quill/.claude/keel/lore.md b$T/finance.md
+index 40e7a49..ee8ac35 100644
+--- a$T/vorrh/homes/quill/.claude/keel/lore.md
++++ b$T/finance.md
+@@ -1 +1 @@
+-you keep the accounts.
++finance keeps books.
+--- err
+keel: a different lorrh is in place at $T/vorrh/homes/quill/.claude/keel/lore.md; the diff is above, and --replace lays $T/finance.md over it
+
+=== KEEL_VORRH=$T/vorrh keel lore quill $T/finance.md --replace --dry-run
+exit 0
+--- out
+quill's lorrh  ($T/vorrh/homes/quill/.claude/keel/lore.md)
+    1 would be updated
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel create-neighborhood finance
+exit 0
+--- out
+made $T/vorrh/neighborhoods/finance: config/skel is its overlay; keel add-session NAME --neighborhood finance puts an agent in it
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel add-session penny --neighborhood finance
+exit 0
+--- out
+carved penny
+  home    $T/vorrh/neighborhoods/finance/homes/penny
+    2 written
+  record  $T/vorrh/data/finance/penny
+  next: write $T/vorrh/data/finance/penny/wake/HELLO.md (the owner's words), then start a session in $T/vorrh/neighborhoods/finance/homes/penny.
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel lore --neighborhood finance $T/finance.md
+exit 0
+--- out
+finance's lorrh  ($T/vorrh/neighborhoods/finance/claude.local.md)
+    1 written
+    not committed: git add -- neighborhoods/finance/claude.local.md: exit status 128: fatal: not a git repository (or any of the parent directories): .git
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel update-agent-homes
+exit 0
+--- out
+quill  ($T/vorrh/homes/quill)
+    2 unchanged
+penny  ($T/vorrh/neighborhoods/finance/homes/penny)
+    2 unchanged
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel update-agent-homes quill --dry-run
+exit 0
+--- out
+quill  ($T/vorrh/homes/quill)
+    2 would be unchanged
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel update-agent-homes --force
+exit 0
+--- out
+quill  ($T/vorrh/homes/quill)
+    2 unchanged
+penny  ($T/vorrh/neighborhoods/finance/homes/penny)
+    2 unchanged
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel remove-neighborhood finance
+exit 1
+--- out
+--- err
+keel: finance is not empty, so it stays: penny is registered in it; claude.local.md is in it; its homes directory has something in it; data/finance holds records
+
+=== KEEL_VORRH=$T/vorrh keel remove-neighborhood nothere --dry-run
+exit 1
+--- out
+--- err
+keel: no neighborhood nothere at $T/vorrh/neighborhoods/nothere
+
+=== KEEL_VORRH=$T/vorrh keel integrity quill
+exit 0
+--- out
+quill  ($T/vorrh/homes/quill)
+  ok    home, its repository, and record are there
+  ok    settings: every program its hooks run is there (0)
+  ok    the home matches the skel
+  look  the hello is keel's placeholder: write $T/vorrh/data/quill/wake/HELLO.md
+  ok    record: 0 window(s), each with its handoff
+  ok    the wake page builds (513 characters)
+  0 to fix, 1 to look at
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel integrity
+exit 0
+--- out
+quill  ($T/vorrh/homes/quill)
+  ok    home, its repository, and record are there
+  ok    settings: every program its hooks run is there (0)
+  ok    the home matches the skel
+  look  the hello is keel's placeholder: write $T/vorrh/data/quill/wake/HELLO.md
+  ok    record: 0 window(s), each with its handoff
+  ok    the wake page builds (513 characters)
+  0 to fix, 1 to look at
+penny  ($T/vorrh/neighborhoods/finance/homes/penny)
+  ok    home, its repository, and record are there
+  ok    settings: every program its hooks run is there (0)
+  ok    the home matches the skel
+  look  the hello is keel's placeholder: write $T/vorrh/data/finance/penny/wake/HELLO.md
+  ok    record: 0 window(s), each with its handoff
+  ok    the wake page builds (529 characters)
+  0 to fix, 1 to look at
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel import-agent older --from $T/old --dry-run
+exit 0
+--- out
+would import older from $T/old
+  home    $T/vorrh/homes/older
+    2 would be written
+  record  $T/vorrh/data/older
+  memory  no Claude Code memory folder found (a Codex agent has none); looked at $T/projects/$M-old/memory
+--- err
+
+=== KEEL_VORRH=$T/vorrh keel import-agent older --from $T/old
+exit 0
+--- out
+imported older from $T/old
+  home    $T/vorrh/homes/older
+    conflict  .claude/settings.json  (kept the home's own)
+    1 written
+  settings both sides set, differently:
+    settings.json env
+      theirs {"A":"1"}
+      skel   {}
+  record  $T/vorrh/data/older
+  memory  no Claude Code memory folder found (a Codex agent has none); looked at $T/projects/$M-old/memory
+  the report is $T/vorrh/data/older/keel/import.md. nothing at $T/old was changed.
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel status
+exit 0
+--- out
+keel status
+  root        $T/vorrh/data/quill
+  session     made-up-quill-0001  (from newest transcript for $T/vorrh/homes/quill)
+  transcript  $T/projects/$M-vorrh-homes-quill/made-up-quill-0001.jsonl  1.4 KB
+  turns       hers 3   quill 3   summaries 1
+  compactions 1, last TIME AGO (manual)
+  her last    TIME, AGO
+  windows     0 laid out  ($T/vorrh/data/quill/windows)
+  handoffs    now.md MISSING; 0 numbered  ($T/vorrh/data/quill/keel/handoffs)
+  CURRENT.md  MISSING
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel log --hook < {"session_id":"made-up-session-0001","hook_event_name":"PreToolUse","tool_name":"Write","tool_use_id":"t9","cwd":"$T/vorrh/homes/quill","tool_input":{"file_path":"$T/vorrh/homes/quill/notes.md"}}
+exit 0
+--- out
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel commit --hook < {"session_id":"made-up-session-0001","hook_event_name":"PostToolUse","tool_name":"Write","tool_use_id":"t9","cwd":"$T/vorrh/homes/quill","tool_input":{"file_path":"$T/vorrh/homes/quill/notes.md"}}
+exit 0
+--- out
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel log --hook < {"session_id":"made-up-session-0001","hook_event_name":"PostToolUse","tool_name":"Write","tool_use_id":"t9","cwd":"$T/vorrh/homes/quill","tool_input":{"file_path":"$T/vorrh/homes/quill/notes.md"}}
+exit 0
+--- out
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel log --hook < not json
+exit 1
+--- out
+--- err
+keel: no hook call on stdin: invalid character 'o' in literal null (expecting 'u')
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel commit --hook < not json
+exit 1
+--- out
+--- err
+keel: no hook call on stdin: invalid character 'o' in literal null (expecting 'u')
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel codex-hook < {"hook_event_name":"SessionStart","source":"startup"}
+exit 0
+--- out
+# hello
+
+(the owner's words for quill, read first after a compaction. hers to write; keel wake prints this file before anything else.)
+
+(no HANDOFF.md in $T/vorrh/data/quill/wake: the session before this one did not write one. the mechanical handoff below is all there is.)
+
+(no mechanical handoff at $T/vorrh/data/quill/keel/handoffs/now.md)
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel codex-hook < {"session_id":"made-up-session-0001","hook_event_name":"PreToolUse","tool_name":"Write","tool_use_id":"t9","cwd":"$T/vorrh/homes/quill","tool_input":{"file_path":"$T/vorrh/homes/quill/notes.md"}}
+exit 0
+--- out
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel digest cutall
+exit 0
+--- out
+  w00-DATE.md            2 turns        10 words  ~      13 tokens
+  w01-DATE.md            4 turns        31 words  ~      41 tokens
+2 windows cut into $T/vorrh/digests/quill/windows
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel digest index
+exit 0
+--- out
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel digest outline --name quill --voice quill --asker sam
+exit 0
+--- out
+wrote $T/vorrh/digests/quill/outline.md  3 of sam's turns  1 actions on disk
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel digest seams --chars 40
+exit 0
+--- out
+wrote $T/vorrh/digests/quill/seams.json: 1 seams, 0 with her line, 1 with a summary
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel digest cut 2026-10-08 00:00 2026-10-08 02:00 --out $T/cut.md
+exit 0
+--- out
+wrote $T/cut.md  6 turns
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel digest stats $T/cut.md
+exit 0
+--- out
+$T/cut.md
+  words          101 in all, 23 sam, 18 quill
+  approx tokens  135
+  window cost    0.01% of a million
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel digest cut 00:00 02:00 --day 2026-10-08
+exit 0
+--- out
+wrote $T/vorrh/digests/quill/cuts/DATE-0000-to-0200.md  6 turns
+--- err
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel digest
+exit 1
+--- out
+--- err
+keel: keel digest cutall | index | cut from to | stats file | outline | seams
+
+=== KEEL_VORRH=$T/vorrh (in vorrh/homes/quill) keel digest outline --chars 3
+exit 1
+--- out
+--- err
+keel: --chars wants a number of at least 20
+
+=== KEEL_ROOT=$T/rec/data keel status --root $T/elsewhere
+exit 0
+--- out
+keel status
+  root        $T/rec/data
+  session     made-up-session-0001  (from newest transcript for $T/proj)
+  transcript  $T/projects/$M-proj/made-up-session-0001.jsonl  1.4 KB
+  turns       hers 3   the agent 3   summaries 1
+  compactions 1, last TIME AGO (manual)
+  her last    TIME, AGO
+  windows     1 laid out  ($T/rec/data/windows)
+  handoffs    now.md 486 B, AGO; 1 numbered  ($T/rec/data/keel/handoffs)
+  CURRENT.md  929 B, AGO
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel wake --bogus
+exit 0
+--- out
+# hello
+
+read the handoff.
+
+(no HANDOFF.md in $T/rec/wake: the session before this one did not write one. the mechanical handoff below is all there is.)
+
+# handoff now (since 10-08 01:00) (mechanical; the agent refines THREAD and REGISTER by hand)
+
+REGISTER
+J turns(2) hours(08) [now (since 10-08 01:00)]
+
+COMMIT
+-
+
+CORRECT
+-
+
+PRAISE
+J→P praise ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+
+VOCAB
+-
+
+THREAD
+- (the agent writes this section by hand)
+
+LAST
+J ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+J ="now write the notes file and tell me what changed, and keep it short" [now (since 10-08 01:00) 08:20]
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel add-session --help
+exit 1
+--- out
+--- err
+keel: no vorrh: set KEEL_VORRH, or run the keel in the vorrh's bin, or a link to it
+
+=== KEEL_ROOT=$T/rec/data keel themes open dash - a dash alone
+exit 0
+--- out
+opened dash
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel themes touch dash -fixed
+exit 0
+--- out
+touched dash
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel themes touch dash - a bullet
+exit 0
+--- out
+touched dash
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel ask what does --hook do
+exit 0
+--- out
+# ask, TIME
+
+question: what does --hook do
+terms: hook; speaker: either
+
+## what the record has, by words
+
+nothing in the themes or the handoffs matches those words.
+
+(recorded in $T/rec/data/asks/STAMP.md)
+--- err
+
+=== KEEL_ROOT=$T/rec/data keel ask -x
+exit 1
+--- out
+--- err
+keel: ask: no words to search for in "-x"
+
+=== KEEL_ROOT=$T/rec/data keel handshake answer -1 two three
+exit 1
+--- out
+--- err
+keel: no checks in $T/rec/data/keel/handshake-checks.json
+
+=== KEEL_ROOT=$T/rec/data keel --root  status
+exit 2
+--- out
+--- err
+keel: --root needs a value
+
+keel -- the agent's own record of a session, beside the
+harness's summary.
+
+  keel status        which session, what is on disk, how old it is
+  keel wake          print what a session reads first: wake/HELLO.md,
+                     wake/HANDOFF.md, the live themes and the mechanical
+                     handoff if it all fits in the 10,000 characters a
+                     hook delivers whole, else the themes' names and a
+                     pointer to handoffs/themes.md, where they are whole,
+                     and a pointer to the handoff. a SessionStart hook.
+                     after the handoff, every "must NAME :: COMMAND" in
+                     the owner's keel config (KEEL_CONFIG, else
+                     ~/.config/keel/config), its output whole, or whole
+                     in handoffs/musts.md with a pointer when the page
+                     would not fit; a must that fails, or a config that
+                     does not conform, is said there.
+  keel wake --hook   wake as the SessionStart hook runs it, the payload on
+                     stdin: every start wakes but a resume, which holds
+                     its conversation already. a resume wakes only a
+                     session's first arrival in a home, which import
+                     marks with keel/ARRIVING and the wake takes away.
+  keel check         the gate before a seam: HELLO and HANDOFF under the
+                     cap, the sections present and in order, every path
+                     named exists, no identity stance. silence is GO.
+                     and (tool 5) HANDOFF.md written after the last
+                     compaction with a live theme touched since, else
+                     NO-GO; seam --hook prints the same line and goes on.
+  keel integrity [NAME]  is the agent NAME, or every agent, ready to
+                     start: its home, repository and record there, every
+                     program its hooks run there (settings.json and
+                     settings.local.json both), the fence's roots file,
+                     the home level with the skel, the hello written,
+                     no session pinned, each window with its handoff, and
+                     the wake page building. ok, fix or look per line;
+                     changes nothing. exits 1 when anything is to fix.
+  keel handshake     what the agent still knows, as numbers from disk, and
+                     three recall questions; each run recorded in
+                     data/handshakes/ so the next can diff. --hook reads
+                     the SessionStart payload and says what you woke from.
+  keel handshake answer A B C   score the three answers by what each
+                     must contain; written into the latest record.
+  keel themes        the running threads, one file each, updated in
+                     place: list | show NAME | open NAME WORDS |
+                     touch NAME WORDS | close NAME | find WORDS |
+                     wake [--budget N]. the live ones ride in keel wake,
+                     whole or named, and whole in handoffs/themes.md.
+  keel touched PATH [FROM TO]   every tool call in the transcript, and
+                     in the session's subagent transcripts, whose input
+                     names PATH, in any spelling: time, line, tool, the
+                     text around it. "did you write to my file",
+                     answered from the record and never from memory.
+  keel add-session NAME [--neighborhood N] [--lore FILE] [--dry-run]
+                     carve a home in the vorrh: the skel laid over
+                     homes/NAME with its tokens filled (its .claude, its
+                     game and git config), the record at data/NAME, a
+                     CLAUDE.local.md that includes what keel needs the
+                     agent to have; with --lore, its lorrh as keel lore
+                     lays it. the owner runs it.
+  keel update-agent-homes [NAME] [--dry-run] [--force]
+                     lay the skel again over every registered home; a
+                     file the home edited is a conflict, kept. what it
+                     changes in a home it commits there, those files
+                     only, as whoever runs it (user.name and user.email
+                     from the global git config), signed when that
+                     config names a signing key; none, and it says so.
+  keel import-agent NAME --from DIR [--data DIR] [--neighborhood N]
+                     [--memory DIR] [--lore FILE]
+                     copy an existing agent in, never move; report
+                     every setting both sides set differently. its
+                     memory comes too, into the home's memory/: --memory,
+                     else the old home's autoMemoryDirectory, else the
+                     harness's own for the old home's path. copied, never
+                     moved, refused over a memory/ that holds anything,
+                     compared byte for byte, each sha256 in the report.
+                     with --lore, its lorrh as keel lore lays it.
+  keel lore NAME FILE [--replace] [--dry-run]
+  keel lore --neighborhood HOOD FILE [--replace] [--dry-run]
+                     lay a lorrh, which is standing text a session reads
+                     (lore). an agent's own goes in its home's
+                     .claude/keel/lore.md and its keel block; a
+                     neighborhood's is claude.local.md in the
+                     neighborhood's directory, read from above every
+                     home in it. the vorrh's is the owner's claude.local.md,
+                     which keel does not write. committed where it
+                     lands, as whoever runs it, naming the source. other
+                     text in place is refused with the diff; --replace
+                     lays it. the owner runs it.
+  keel create-neighborhood NAME   a group of agents with its own skel.
+  keel remove-neighborhood NAME [--dry-run]   take away a neighborhood
+                     that holds nothing, for a typo; one that holds an
+                     agent, a skel file or a record is refused.
+  keel digest cutall | index | cut FROM TO | stats FILE | outline | seams
+                     the transcript cut into something two people can
+                     read, under the vorrh's digests/name. cutall is one
+                     file per compaction window and an index; cut is one
+                     stretch (bare hh:mm with --day, local time); stats is
+                     what a cut weighs; outline is the owner's turns and
+                     what the session did on disk; seams is each compaction
+                     with the /compact line and the summary. --name, --voice
+                     and --asker name the sides; the voice is never the agent
+                     unless the session is its own. no word is altered.
+  keel log --hook    a tool hook (PreToolUse and PostToolUse): one json
+                     line per call into the calling agent's record,
+                     data/NAME/calls/DAY.jsonl; a session with no home
+                     goes under data/calls/SESSION. every call, on disk.
+  keel commit --hook a PostToolUse hook on the writing tools: commits
+                     what the call changed in the home's repository,
+                     and the record in the vorrh's, authored by the
+                     agent, with the session and tool call id in the
+                     message. never blocks; a miss is a line in
+                     calls/uncommitted.log. an edit commits its file; a
+                     shell call, the changes to files written since it
+                     began (keel log's line before it says when), or
+                     only changes to kept files when that is not on the
+                     record. what someone else left in the home is not
+                     taken in as the agent's.
+  keel codex-hook [--env FILE]   every hook of a Codex home: reads
+                     Codex's event on stdin and wakes, seams, logs and
+                     commits as the hooks above do, each file an
+                     apply_patch names committed as its own edit;
+                     nothing is refused. the
+                     session is Codex's CODEX_THREAD_ID when the event
+                     names none. --env sets the home's variables from
+                     its environment.json first.
+  keel seams        every discontinuity in the transcript and the record
+                     (a cut, a window left behind by a rewind, a jump, a
+                     fork, a rewrite, a window whose compaction is gone),
+                     each with the ledger entry that covers it, or
+                     a line to ask the owner and nothing else. never blocks
+                     anything.
+  keel receipt FROM TO | ENTRY.md   what a span left on disk, by this
+                     session's signature: windows and handoffs, themes
+                     touched, asks, handshakes, commits in the trees
+                     config.yml names. from the record, never the
+                     transcript. the "## what" of a ledger entry.
+  keel weight [NN|now|--all]   where the window went: the largest tool
+                     results in a window, which tool, bytes and bytes/4.
+  keel ask QUESTION  answer from the record without the owner: themes and
+                     handoffs searched by words, hits printed with their
+                     sources at once; then a local model reads only
+                     those lines and answers, if ollama is up and the owner
+                     has been quiet 45 minutes (KEEL_FORCE=1 overrides).
+                     every ask is recorded in data/asks/.
+  keel windows       lay out data/windows/ and data/summaries/ for every
+                     compaction not yet laid out. --list says which exist.
+  keel now           write the handoff for the window in progress to
+                     handoffs/now.md and rebuild CURRENT.md. a now.md
+                     written by hand, or under two hours old, is kept.
+  keel seam          what the agent runs before a compaction, in order:
+                     windows; write for every laid-out window with no
+                     handoff (a closed window gets none, by design); then
+                     now without the two-hour keep, so a fresh now.md
+                     that differs is moved to now.replaced.md. a handoff
+                     on disk, or a now.md marked by hand, is never
+                     touched. running it twice is the same as once.
+                     --hook reads the PreCompact payload, and for any
+                     session but the one keel keeps writes nothing.
+  keel write NN      write the handoff for closed window NN from its
+                     window file
+  keel current       rebuild CURRENT.md from the handoffs
+  keel show          print CURRENT.md
+  keel replies       print (never write) an experiment: short turns
+                     tacked to the turn they answer, and mid-length
+                     turns as register samples, for the window in progress
+  keel help-claude   how to bring the agent back from cold, for an agent
+  keel help          this
+
+the session is KEEL_SID, else the harness's CLAUDE_CODE_SESSION_ID, else
+Codex's CODEX_THREAD_ID, else the id in $KEEL_ROOT/keel/SESSION, else
+the newest transcript for the current directory: no id is ever
+required. a session's transcript is found by its id under any project
+directory, or any day of Codex's home, so an imported session whose
+transcript stayed under its old path is found. from inside one session,
+set KEEL_SID to read another session's record.
+KEEL_TRANSCRIPT names a transcript file outright, wherever it is, and
+comes before all five. its file name is the session, so keep it named
+as its harness named it, <session-id>.jsonl or a Codex rollout's name,
+or seam --hook will not know the session the payload names.
+KEEL_ROOT is the data directory (default ../data beside bin/);
+KEEL_PROJECTS is where transcripts live (default ~/.claude/projects);
+CODEX_HOME is where Codex keeps its rollouts (default ~/.codex).
+every directory here has a README saying what it is.
+
+each of these is a flag too, before the verb, as keel --root DIR
+status or keel --root=DIR status. a flag comes before its variable,
+which comes before the default:
+  --root DIR         KEEL_ROOT
+  --session ID       KEEL_SID
+  --transcript FILE  KEEL_TRANSCRIPT
+  --projects DIR     KEEL_PROJECTS
+  --codex-home DIR   CODEX_HOME
+  --config FILE      KEEL_CONFIG
+
+=== KEEL_ROOT=$T/rec/data HOME=$T/badhome keel wake --hook < {"source":"startup"}
+exit 0
+--- out
+# hello
+
+read the handoff.
+
+(no HANDOFF.md in $T/rec/wake: the session before this one did not write one. the mechanical handoff below is all there is.)
+
+# themes, the running threads (whole in handoffs/themes.md when they do not fit here)
+
+## dash  (touched DATE)
+- a dash alone
+- DATE  -fixed
+- DATE  - a bullet
+
+
+# handoff now (since 10-08 01:00) (mechanical; the agent refines THREAD and REGISTER by hand)
+
+REGISTER
+J turns(2) hours(08) [now (since 10-08 01:00)]
+
+COMMIT
+-
+
+CORRECT
+-
+
+PRAISE
+J→P praise ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+
+VOCAB
+-
+
+THREAD
+- (the agent writes this section by hand)
+
+LAST
+J ="thanks, rose bed perfect" [now (since 10-08 01:00) 08:01]
+J ="now write the notes file and tell me what changed, and keep it short" [now (since 10-08 01:00) 08:20]
+--- err
+
+=== fence --roots $T/roots --log $T/fence.log < {"tool_name":"Write","tool_input":{"file_path":"$T/guarded/x"},"cwd":"$T/proj"}
+exit 2
+--- out
+--- err
+fence: refused Write: it names $T/guarded (as $T/guarded), which is not an agent's to touch. the roots are in $T/roots. one write can be asked for: fence grant PATH REASON.
+
+=== fence --roots $T/roots --log $T/fence.log < {"tool_name":"Write","tool_input":{"file_path":"$T/proj/x"},"cwd":"$T/proj"}
+exit 0
+--- out
+--- err
+
+=== KEEL_VORRH=$T/vorrh fence --roots $T/roots < {"tool_name":"Bash","tool_input":{"command":"cat $T/guarded/x"},"cwd":"$T/proj"}
+exit 2
+--- out
+--- err
+fence: refused Bash: it names $T/guarded (as $T/guarded), which is not an agent's to touch. the roots are in $T/roots. one write can be asked for: fence grant PATH REASON.
+
+=== fence --roots $T/roots --show
+exit 0
+--- out
+$T/roots  (the roots file itself)
+$T/guarded
+--- err
+
+=== fence grants --grants $T/grants
+exit 0
+--- out
+no grants asked for yet
+--- err
+
+=== fence --age
+exit 0
+--- out
+fence, built from a tree by go rather than by game: no commit and no commit time in it
+--- err
+
+=== fence frobnicate
+exit 1
+--- out
+--- err
+fence: no verb "frobnicate"
+fence -- refuse a tool call that names a path no agent may touch.
+
+a PreToolUse hook: reads the call as json on stdin, exits 2 with one
+line on stderr to refuse it, 0 to let it through. the roots are one
+file or directory per line in ~/.config/fence/roots, which is the
+owner's; a missing roots file refuses every call. a grant the owner
+signs lets one write through.
+
+  fence                     read a call on stdin and judge it
+  fence grant PATH REASON   ask the owner to sign one write to PATH
+  fence grants              list the grants: open, used, expired, asked
+  fence vulture ...         read grants for transcripts: grant, use,
+                            grants. fence vulture alone says how
+  fence --show              print the roots, every spelling, the allows
+  fence --age               when and from where this binary was built
+
+flags, before or after the verb, each with a file or value:
+  --roots F     the roots file        --signers F  the allowed_signers
+  --grants D    the grants directory  --log F      the log
+  --signer F    sign with this key file instead of the agent
+  --session S   the asking session    --minutes N  a grant's life, 1..60
+  --agent SOCK  the ssh agent to sign through
+  --read-grants D  the read grants directory (default data/vulture/grants)
+  --sessions IDS   a read grant's sessions, by comma
+  --search "WORDS" a read grant's search, quoted as one argument

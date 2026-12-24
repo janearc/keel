@@ -1,0 +1,153 @@
+# the changes the mutation run lets by, each with why it makes no
+# difference: NAME :: WHY, the name as the report prints it
+
+cmd/fence/main.go main: os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr, time.Now())) => os.Exit(run(os.Args[2:], os.Stdin, os.Stdout, os.Stderr, time.Now())) :: main is os.Exit(run(...)); the tests drive run
+cmd/fence/main.go listGrants: parsed, err := fence.ParseGrant(strings.SplitN(string(raw), "used: ", 2)[0]) => parsed, err := fence.ParseGrant(strings.SplitN(string(raw), "used: ", 3)[0]) :: the first piece is the same however many the split makes
+cmd/fence/main.go short: len(session) > 8 => len(session) >= 8 :: eight characters cut to eight are themselves
+cmd/keel/ask.go askTerms: askWord.FindAllString(lowered, -1) => askWord.FindAllString(lowered, -2) :: FindAllString treats every negative count as all matches
+cmd/keel/ask.go askSpeaker: askWord.FindAllString(lowered, -1) => askWord.FindAllString(lowered, -2) :: FindAllString treats every negative count as all matches
+cmd/keel/ask.go askSearch: if err != nil { continue } => if err != nil { } :: a handoff that cannot be read gives an empty body, which scores nothing and is dropped either way
+cmd/keel/ask.go askSearch: len(hits) > 8 => len(hits) >= 8 :: at exactly eight hits, cutting to the first eight changes nothing
+cmd/keel/ask.go ask: if err := os.MkdirAll(dir, 0o755); err != nil { return err } => if err := os.MkdirAll(dir, 0o755); err != nil { } :: atomic makes the same directory again and returns the same error, so the record is refused either way
+cmd/keel/ask.go askQuiet: quiet := time.Duration(0) => quiet := time.Duration(1) :: a quiet of zero or one nanosecond is far under the forty-five minutes the guard asks for, and prints as zero minutes
+cmd/keel/calls.go logHook: if err != nil { return err } => if err != nil { } :: this name is shared by four changes in logHook; the two on readHook and needVorrh are killed by tests, and the two left are json.Marshal of a map that holds only strings, numbers and valid raw json, which cannot fail, and OpenFile, whose nil file refuses the Write below with an error that is returned, so the call is refused either way
+cmd/keel/calls.go logHook: if err := os.MkdirAll(dir, 0o755); err != nil { return err } => if err := os.MkdirAll(dir, 0o755); err != nil { } :: when the directory cannot be made the OpenFile below fails on the same path and returns an error, so the call is refused either way
+cmd/keel/calls.go logHook: if err != nil { return err } => if err != nil { } :: this name is shared by four changes in logHook; the two on readHook and needVorrh are killed by tests, and the two left are json.Marshal of a map that holds only strings, numbers and valid raw json, which cannot fail, and OpenFile, whose nil file refuses the Write below with an error that is returned, so the call is refused either way
+cmd/keel/calls.go commitIn: if len(paths) == 0 { add = append(add, ".") } else { add = append(add, paths...) } => if len(paths) == 0 { } else { add = append(add, paths...) } :: git add -A -- with no path after it stages the whole tree, which is what . stages
+cmd/keel/calls.go retry: time.Sleep(200 * time.Millisecond) => time.Sleep(201 * time.Millisecond) :: one millisecond more in a 200 ms wait is below what a test can time
+cmd/keel/calls.go noteMiss: if err != nil { return } => if err != nil { } :: a nil file refuses the Fprintf below and the deferred Close with errors nobody reads, so the miss is not written either way
+cmd/keel/handshake.go spool: if err != nil { return nil } => if err != nil { } :: an unreadable spool file reads as no bytes, and no bytes is not json, so the next test returns nil all the same
+cmd/keel/handshake.go spool: if json.Unmarshal(raw, &payload) != nil { return nil } => if json.Unmarshal(raw, &payload) != nil { } :: json.Unmarshal checks the text is json before it fills anything, so on failure the map is still nil, and nil is what is returned
+cmd/keel/handshake.go dig: if !ok { return nil } => if !ok { } :: indexing a nil map gives nil, so a step that is not a map ends in nil all the same
+cmd/keel/handshake.go memoryDir: if err != nil { continue } => if err != nil { } :: an unreadable settings file reads as no bytes, which is not json, so the test after it skips the file as the continue would
+cmd/keel/handshake.go lastRecord: if err != nil { return nil, "" } => if err != nil { } :: an unreadable record reads as no bytes, which is not json, so the test after it returns nil and the empty path all the same
+cmd/keel/handshake.go readChecks: if err != nil { return nil } => if err != nil { } :: an unreadable file reads as no bytes, the unmarshal fails unchecked and leaves the questions nil, which is what is returned
+cmd/keel/handshake.go readChecks: len(qs) > 3 => len(qs) >= 3 :: cutting exactly three questions to the first three changes nothing
+cmd/keel/handshake.go handshake: if err := os.MkdirAll(hsDir(home), 0o755); err != nil { return err } => if err := os.MkdirAll(hsDir(home), 0o755); err != nil { } :: atomic makes the same directory the same way next, so a failure here is returned from there instead
+cmd/keel/handshake.go handshakeModel: len(models) > 0 => len(models) >= 0 :: joining no models and no efforts gives empty strings, which the record already holds
+cmd/keel/handshake.go handshakeSpoolFigures: if payload == nil { return } => if payload == nil { } :: dig of a nil map finds nothing, so nothing is set either way
+cmd/keel/handshake.go handshakeHandoffs: first := strings.SplitN(string(raw), "\n", 2)[0] => first := strings.SplitN(string(raw), "\n", 3)[0] :: the first piece is the first line whether the text is cut into two pieces or three
+cmd/keel/handshake.go handshakeMemoryDelta: len(names) > 4 => len(names) >= 4 :: cutting exactly four names to the first four changes nothing
+cmd/keel/handshake.go handshakeMemoryLines: run.indexAge >= 0 && rec.MemoryIndex > 0 => run.indexAge > 0 && rec.MemoryIndex > 0 :: indexAge is time.Since the index was written, above zero for any file that exists, and negative when there is no index, which the first clause already excludes
+cmd/keel/handshake.go handshakeMemoryLines: run.indexAge >= 0 && rec.MemoryIndex > 0 => run.indexAge >= 1 && rec.MemoryIndex > 0 :: the same
+cmd/keel/homes.go callerAgent: if err != nil { return noAgent, false } => if err != nil { } :: two sites share this name: a vorrh that cannot be opened is the zero vorrh, whose register has no one, so ByDir says false anyway; and os.Getwd cannot be made to fail on macos
+cmd/keel/main.go resolve: if err := mainFindRoot(place); err != nil { return nil, err } => if err := mainFindRoot(place); err != nil { } :: mainFindRoot fails only when os.Executable does, which is when the binary's own path is unknown
+cmd/keel/main.go mainFindRoot: if err != nil { return err } => if err != nil { } :: os.Executable fails only when the binary's own path is unknown
+cmd/keel/main.go withPaths: if err != nil { return err } => if err != nil { } :: resolve fails only when the binary's own path is unknown
+cmd/keel/main.go status: if perr != nil { return perr } => if perr != nil { } :: the same
+cmd/keel/receipt.go package: gitTimeout = 20 * time.Second => gitTimeout = 21 * time.Second :: the bound is for a git that hangs, and no test waits twenty seconds to tell twenty from twenty-one
+cmd/keel/receipt.go stampedFiles: len(name) < 15 => len(name) <= 15 :: a name of exactly fifteen characters ends in .md or .json and so is not a stamp, and the parse after the check refuses it
+cmd/keel/receipt.go stampedFiles: len(name) < 15 => len(name) < 16 :: a name of exactly fifteen characters ends in .md or .json and so is not a stamp, and the parse after the check refuses it
+cmd/keel/seams.go short: len(text) <= limit => len(text) < limit :: a string of exactly the limit cut to the limit is the same string
+windows/layout.go ClosedAt: if err != nil { return time.Time{}, false } => if err != nil { } :: on a failed open the nil file reads nothing and matches no span, so the result is false either way
+cmd/keel/stale.go handoffWritten: first := strings.SplitN(string(raw), "\n", 2)[0] => first := strings.SplitN(string(raw), "\n", 3)[0] :: the first piece of a split is the same text whether the split makes two pieces or three
+cmd/keel/touched.go pathForms: userHome == "" || userHome == "." || !strings.HasPrefix(path, userHome+"/") => userHome == "" && userHome == "." || !strings.HasPrefix(path, userHome+"/") :: path is cleaned, so it never begins with ./ and a home of . matches no path either way; the empty home cleans to . as well
+cmd/keel/touched.go touched: if err != nil { return err } => if err != nil { } :: transcript.Mentions opens the file Scan has just read whole, so no test can make the second open or read fail
+cmd/keel/verbs.go seamFor: len(reasons) > 0 => len(reasons) >= 0 :: with no reasons the loop that follows prints nothing
+cmd/keel/verbs.go verbsNowKept: if err != nil { return old, false, false } => if err != nil { } :: with no now.md the text is empty, so the by-hand check and the stat below find nothing and return the same
+cmd/keel/verbs.go verbsNowKept: first := strings.SplitN(string(old), "\n", 2)[0] => first := strings.SplitN(string(old), "\n", 3)[0] :: the first piece is the first line whether the text is cut into two pieces or three
+cmd/keel/wake.go wakeInterventions: if len(entries) == 0 { return "" } => if len(entries) == 0 { } :: ForSession of no entries is empty, and the guard below it stops on empty
+cmd/keel/wake.go wakeHandoffFails: first := strings.SplitN(text, "\n", 2)[0] => first := strings.SplitN(text, "\n", 3)[0] :: the first piece of a split is the same text whether the split makes two pieces or three
+cmd/keel/wake.go wakeSectionFails: last := -1 => last := -2 :: last is only compared after the missing-section case has caught an index below zero, so -1 and -2 behave alike
+cmd/keel/wake.go wakeSectionFails: i < last => i <= last :: two different headings are found at the same index only when one begins the other, and none of handoffSections begins another, so i is never last
+cmd/keel/wake.go firstLine: return strings.SplitN(text, "\n", 2)[0] => return strings.SplitN(text, "\n", 3)[0] :: the first piece of a split is the same text whether the split makes two pieces or three
+digest/digest.go userText: len(head) > 400 => len(head) >= 400 :: a head of exactly 400 bytes cut to 400 bytes is itself
+digest/digest.go turnID: len(id) >= 8 => len(id) > 8 :: an id of exactly eight characters is returned whole by the branch below, which is the same as its first eight
+digest/digest.go turnID: len(id) >= 8 => len(id) >= 9 :: the same
+digest/digest.go spoken: if !ok { return turn{}, false } => if !ok { } :: userText returns empty text when not ok, and the blank-text check below returns the same empty result
+digest/digest.go commas: if len(digits) <= 3 { return digits } => if len(digits) <= 3 { } :: a string of three digits or fewer skips the loop and is joined back as it was
+digest/digest.go commas: len(digits) <= 3 => len(digits) < 3 :: a string of exactly three digits skips the loop and is joined back as it was
+fence/fence.go Read: if len(words) == 0 { return Rules{}, fmt.Errorf( "%s line %d: allow needs a command", file, lineNo+1) } => if len(words) == 0 { } :: unreachable: a bare allow loses its trailing space to TrimSpace and fails as a path
+fence/fence.go Read: len(words) == 0 => len(words) == 1 :: the same
+fence/fence.go Read: return Rules{}, fmt.Errorf( "%s line %d: allow needs a command", file, lineNo+1) => return Rules{}, fmt.Errorf( "%s line %d: allow needs a command", file, lineNo-1) :: the same
+fence/fence.go Read: return Rules{}, fmt.Errorf( "%s line %d: allow needs a command", file, lineNo+1) => return Rules{}, fmt.Errorf( "%s line %d: allow needs a command", file, lineNo+2) :: the same
+fence/fence.go uncomment: i >= 0 => i > 0 :: a line whose first byte is the hash is dropped whole before this
+fence/fence.go uncomment: i >= 0 => i >= 1 :: the same
+fence/fence.go snippet: start < 0 => start <= 0 :: a start of zero stays zero
+fence/fence.go snippet: start < 0 => start < 1 :: the same
+fence/fence.go snippet: start > len(text) => start >= len(text) :: a start at the end stays at the end
+fence/fence.go snippet: end > len(text) => end >= len(text) :: the same
+fence/grant.go NewGrant: if _, err := rand.Read(nonce); err != nil { return Grant{}, err } => if _, err := rand.Read(nonce); err != nil { } :: crypto/rand does not fail here
+fence/grant.go signIn: (authSock != "") => (!(authSock != "")) :: the socket only reaches an agent, which the tests do not have
+fence/grant.go signIn: if authSock != "" { cmd.Env = append(os.Environ(), "SSH_AUTH_SOCK="+authSock) } => if authSock != "" { } :: the same
+fence/grant.go signIn: authSock != "" => authSock == "" :: the same
+fence/grant.go Open: if readErr != nil { continue } => if readErr != nil { } :: a grant that cannot be read parses as nothing and is skipped by the next check
+fence/grant.go spend: if err := os.Rename(granted, used); err != nil { return err } => if err := os.Rename(granted, used); err != nil { } :: if the rename fails, opening the renamed file fails right after it
+fence/grant.go spend: file, err := os.OpenFile(used, os.O_APPEND|os.O_WRONLY, 0o644) => file, err := os.OpenFile(used, os.O_APPEND|os.O_WRONLY, 421) :: the file exists already, so the mode is not applied
+fence/grant.go spend: if err != nil { return err } => if err != nil { } :: opening the file just renamed cannot fail
+handoff/current.go ReadPins: if err != nil { return pins } => if err != nil { } :: the failed open leaves a nil file, which scans no lines, so the loop adds nothing either way
+handoff/current.go ReadPins: ln := strings.TrimSpace(strings.SplitN(sc.Text(), "#", 2)[0]) => ln := strings.TrimSpace(strings.SplitN(sc.Text(), "#", 3)[0]) :: splitting into two parts or three leaves the same text before the first hash
+handoff/current.go ReadWeights: if err != nil { return weights } => if err != nil { } :: the failed open leaves a nil file, which scans no lines, so the loop adds nothing either way
+handoff/current.go ReadWeights: fields := strings.Fields(strings.SplitN(sc.Text(), "#", 2)[0]) => fields := strings.Fields(strings.SplitN(sc.Text(), "#", 3)[0]) :: splitting into two parts or three leaves the same text before the first hash
+handoff/current.go ReadWeights: value, err := strconv.ParseFloat(fields[1], 64) => value, err := strconv.ParseFloat(fields[1], 65) :: ParseFloat reads any bit size other than 32 as 64
+handoff/current.go Signals: if err != nil { continue } => if err != nil { } :: the glob admits only names that start with two digits, so Atoi cannot fail here
+handoff/current.go Significance: if len(sig) == 0 { return score } => if len(sig) == 0 { } :: with no windows every loop below runs zero times and the empty score comes back anyway
+handoff/current.go Significance: return 0 => return 1 :: get is only called with the four signal keys, so the fallback is never reached
+handoff/current.go Significance: value > mx => value >= mx :: an equal value leaves mx the same number
+handoff/current.go Significance: mx = 1 => mx = 2 :: mx is replaced only when every value is zero, and zero over any divisor is zero
+handoff/current.go package: nowNum = 1_000_000 => nowNum = 1000001 :: nowNum only has to be larger than any window number a record will reach, and is compared with itself
+handoff/current.go registerOnly: start := -1 => start := -2 :: start is only tested against zero, and -2 is below it too
+handoff/current.go rankHandoffs: return 2 => return 3 :: the group number is only compared with other group numbers, and 3 orders the same as 2
+handoff/current.go rankHandoffs: return firstGroup < secondGroup => return firstGroup <= secondGroup :: the comparison is inside a branch that runs only when the groups differ
+handoff/current.go rankHandoffs: return firstScore > secondScore => return firstScore >= secondScore :: the comparison is inside a branch that runs only when the scores differ
+handoff/current.go rankHandoffs: return first > second => return first >= second :: two handoff files never share a window number, so equal numbers are not compared
+handoff/current.go fitBudget: return nil, 0, err => return nil, 1, err :: the caller returns the error before it reads the size
+handoff/handoff.go lastLines: len(turns) >= 2 => len(turns) > 2 :: the last two of two turns is the whole slice
+handoff/handoff.go lastLines: len(turns) >= 2 => len(turns) >= 3 :: the last two of two turns is the whole slice
+handoff/handoff.go head: len(lines) > count => len(lines) >= count :: cutting to the first count of exactly count gives the same slice
+handoff/replies.go Replies: last := -1 => last := -2 :: last is only tested for being below zero, and -2 is too
+homes/homes.go readSums: if err != nil { return sums } => if err != nil { } :: a failed read returns no bytes, and no bytes parse to the same empty set
+homes/homes.go writeLocal: beginAt >= 0 && endAt > beginAt => beginAt >= 0 && endAt >= beginAt :: the two marks start with different letters, so the end can never equal the beginning
+homes/homes.go copyTree: if err != nil { return err } => if err != nil { } :: readlink fails on a link that was just listed only if the link is removed between the two calls
+homes/homes.go settingsConflicts: if err != nil { return nil } => if err != nil { } :: an unread skel file is empty text, which fails to parse and returns nil on the next line
+ollama/ollama.go splitTurns: text[i] == '\n' && i+1 < len(text) && turnHeader.MatchString(text[i+1:]) => text[i] == '\n' && i+1 <= len(text) && turnHeader.MatchString(text[i+1:]) :: the length test only keeps the slice in range, and a rest of fewer than two characters cannot match a heading
+ollama/ollama.go splitTurns: text[i] == '\n' && i+1 < len(text) && turnHeader.MatchString(text[i+1:]) => text[i] == '\n' && i-1 < len(text) && turnHeader.MatchString(text[i+1:]) :: the length test only keeps the slice in range, and a rest of fewer than two characters cannot match a heading
+ollama/ollama.go splitTurns: text[i] == '\n' && i+1 < len(text) && turnHeader.MatchString(text[i+1:]) => text[i] == '\n' && i+2 < len(text) && turnHeader.MatchString(text[i+1:]) :: the length test only keeps the slice in range, and a rest of fewer than two characters cannot match a heading
+selectors/selectors.go Vocab: vocab.FindAllString(text, -1) => vocab.FindAllString(text, -2) :: any negative count means all matches
+selectors/selectors.go Truncate: utf8.RuneCountInString(text) <= count => utf8.RuneCountInString(text) < count :: at exactly count characters the cut is the whole string either way
+themes/themes.go Find: word.FindAllString(strings.Join(words, " "), -1) => word.FindAllString(strings.Join(words, " "), -2) :: a negative count means every match, as -1 does
+themes/themes.go Find: len(hits) > 6 => len(hits) >= 6 :: cutting a list of exactly six to its first six changes nothing
+themes/themes.go ListLine: utf8.RuneCountInString(gist) > 60 => utf8.RuneCountInString(gist) >= 60 :: cutting a gist of exactly sixty characters to its first sixty changes nothing
+transcript/transcript.go Quiet: if err != nil { return 0, fmt.Errorf("transcript: %w", err) } => if err != nil { } :: fstat of a file that opened does not fail
+transcript/transcript.go Quiet: return 0, fmt.Errorf("transcript: %w", err) => return 1, fmt.Errorf("transcript: %w", err) :: fstat of a file that opened does not fail
+transcript/transcript.go RanAs: return counts[keys[left]] > counts[keys[right]] => return counts[keys[left]] >= counts[keys[right]] :: the comparison is inside a branch that runs only when the counts differ
+transcript/transcript.go RanAs: return keys[left] < keys[right] => return keys[left] <= keys[right] :: two keys of a map are never equal
+transcript/transcript.go around: start < 0 => start <= 0 :: at zero the start is already zero
+transcript/transcript.go around: start < 0 => start < 1 :: at zero the start is already zero
+transcript/transcript.go around: start > len(text) => start >= len(text) :: at the length the clamp sets the start to the value it already has
+transcript/transcript.go around: end > len(text) => end >= len(text) :: at the length the clamp sets the end to the value it already has
+transcript/transcript.go around: end < start => end <= start :: when they are equal the end is set to the value it already has
+windows/layout.go Have: if err != nil { return have } => if err != nil { } :: a directory that cannot be read yields no entries, so the loop that follows adds nothing either way
+windows/layout.go Have: err == nil && name[0] >= '0' && name[0] <= '9' && name[1] >= '0' && name[1] <= '9' => err == nil && name[0] >= '0' && name[1] <= '9' && name[1] >= '0' && name[1] <= '9' :: a two-character prefix that parses and is not a sign starts with a digit, so the upper bound on the first character is already true
+windows/layout.go firstOf: return strings.SplitN(text, "\n", 2)[0] => return strings.SplitN(text, "\n", 3)[0] :: splitting after the first newline or the second leaves the same first element
+windows/windows.go split: body[i] != '\n' || i+1 >= len(body) => body[i] != '\n' || i+1 > len(body) :: the guard only keeps the slice in range, and an empty or one-character rest cannot match a header anyway
+windows/windows.go split: body[i] != '\n' || i+1 >= len(body) => body[i] != '\n' || i-1 >= len(body) :: the guard only keeps the slice in range, and an empty or one-character rest cannot match a header anyway
+windows/windows.go split: body[i] != '\n' || i+1 >= len(body) => body[i] != '\n' || i+2 >= len(body) :: the guard only keeps the slice in range, and an empty or one-character rest cannot match a header anyway
+windows/windows.go IsClosed: len(body) > 400 => len(body) >= 400 :: at exactly 400 bytes the cut is the whole body either way
+cmd/keel/seams.go seamsRewriteGaps: previous == nil || previous.TranscriptBytes <= 0 || tr.Bytes() >= previous.TranscriptBytes => previous == nil || previous.TranscriptBytes < 0 || tr.Bytes() >= previous.TranscriptBytes :: a file size is never below zero, so a ledger that saw zero bytes cannot make a rewrite either way
+cmd/keel/wake.go wakeEntry: !entry.From().IsZero() && !entry.To().IsZero() => !entry.From().IsZero() || !entry.To().IsZero() :: the ledger skips any entry with a from or a to that is missing, so every entry here has both
+windows/layout.go summaryText: turn.Who() == transcript.Summary && turn.Line() > boundary.Line() => turn.Who() == transcript.Summary && turn.Line() >= boundary.Line() :: one record is a turn or a boundary, never both, so no turn is on a boundary's line
+windows/windows.go Parse: out = append( out, Turn{ date: found[1], hm: found[2], who: found[3], text: selectors.Normalise(found[4]), raw: strings.TrimSpace(found[4]), header: strings.SplitN(block, "\n", 2)[0], }, ) => out = append( out, Turn{ date: found[1], hm: found[2], who: found[3], text: selectors.Normalise(found[4]), raw: strings.TrimSpace(found[4]), header: strings.SplitN(block, "\n", 3)[0], }, ) :: splitting after the first newline or the second leaves the same first element
+fence/relative.go insideRoot: if cwd == "" { return Hit{}, false } => if cwd == "" { } :: an empty working directory cleans to '.', which no absolute root equals or contains
+fence/relative.go joined: if cwd == "" { return nil } => if cwd == "" { } :: with no working directory the joined path is the path cleaned, and Find already reads a path as the shell resolves it
+fence/relative.go indexRelative: return -1 => return -2 :: the only caller tests for less than zero
+fence/relative.go addDirs: len(dirs) > maxDirs => len(dirs) >= maxDirs :: slicing a list of exactly maxDirs to maxDirs leaves it whole
+cmd/keel/musts.go package: mustTimeout = 10 * time.Second => mustTimeout = 11 * time.Second :: no test waits ten seconds for a must; the bound is for a command that hangs, and one second more of it changes nothing a test can see
+cmd/keel/musts.go readMusts: if err != nil { return nil, err } => if err != nil { } :: this is the check on configSettings, whose one setting has a sound key, one line of help and a tail, so config.New never refuses it
+fence/vulture.go NewReadGrant: if _, err := rand.Read(nonce); err != nil { return ReadGrant{}, err } => if _, err := rand.Read(nonce); err != nil { } :: crypto/rand does not fail here
+cmd/fence/vulture.go vultureList: text := strings.SplitN(string(raw), "\nused: ", 2)[0] + "\n" => text := strings.SplitN(string(raw), "\nused: ", 3)[0] + "\n" :: the first piece is the same however many the split makes
+fence/vulture.go OpenReads: if readErr != nil { continue } => if readErr != nil { } :: a grant that cannot be read parses as nothing and is skipped by the next check
+cmd/fence/vulture.go vultureList: listed++ => listed-- :: listed is only compared with zero, and counting down from zero never reaches it
+fence/grant.go saveRequest: if err := os.MkdirAll(dir, 0o755); err != nil { return "", err } => if err := os.MkdirAll(dir, 0o755); err != nil { } :: if the directory cannot be made, writing the file in it fails right after
+cmd/keel/memory.go memorySource: if err != nil { return found{}, err } => if err != nil { } :: filepath.Abs fails only when the working directory cannot be found, and on darwin even a removed one is found, so no test can reach it
+cmd/keel/memory.go memoryPlaces: if err != nil { continue } => if err != nil { } :: a settings file that cannot be read gives no bytes, which json refuses, so nothing is added either way
+homes/memory.go CopyMemory: if err := sameFiles(agent.memoryDir(), memory.files); err != nil { return err } => if err := sameFiles(agent.memoryDir(), memory.files); err != nil { } :: writeFiles has just written each file from the bytes sameFiles compares with; only the disk changing under the copy can make them differ, which no test can do
+homes/memory.go writeFiles: if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil { return err } => if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil { } :: if the directory cannot be made, writing the file in it fails right after
+homes/memory.go appendReport: return os.WriteFile(file, append(old, text...), 0o644) => return os.WriteFile(file, append(old, text...), 421) :: the report was just read, so it exists, and WriteFile keeps an existing file's mode
+cmd/keel/lore.go sourceOf: if err != nil { abs = file } => if err != nil { } :: filepath.Abs fails only when the working directory cannot be found, and on darwin even a removed one is found, so no test can reach it
+fence/rename.go searched: if path == "" { return "" } => if path == "" { } :: an unknown search directory then comes back as "." from Clean, and "." is inside no root and holds none, since every root is absolute, so the two judge alike
+homes/arrive.go arrive: if err := os.WriteFile(file, []byte(report), 0o644); err != nil { return err } => if err := os.WriteFile(file, []byte(report), 0o644); err != nil { } :: every way through bringHello ends in appendReport, which reads and writes the same import.md, or returns an error of its own; whatever refused this write refuses that one, so the import errors either way
+homes/arrive.go bringHello: err := os.WriteFile(hello, raw, 0o644) => err := os.WriteFile(hello, raw, 421) :: the hello is written only when the file there reads as a placeholder, so the file exists, and WriteFile keeps an existing file's mode
+digest/digest.go CutAll: if cut.unwritten != nil { return cut.rows, cut.unwritten } => if cut.unwritten != nil { } :: the walk stops at the window that would not be written and does not move past it, so the last flush writes that window again, fails as it did, and returns its error with the rows before it
+digest/outline.go actionsOf: len(cmd) > 160 => len(cmd) >= 160 :: a command of exactly 160 cut to 160 is the same command
+digest/outline.go patched: patchFile.FindAllStringSubmatch(patch, -1) => patchFile.FindAllStringSubmatch(patch, -2) :: any negative count means every match

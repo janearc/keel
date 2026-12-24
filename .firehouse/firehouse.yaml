@@ -1,0 +1,11 @@
+# keel's own branding. firehouse build makes the banner and both ends of
+# the README from this. the boat is Endeavour, 1934, drawn by slayer.
+house: janearc
+name: keel
+tagline:
+  - agent single-session long-duration
+  - persistence and retrieval
+tags: []
+scene: doc/assets/scene.png
+lettering: doc/assets/banner.svg
+banner: doc/assets/banner.png

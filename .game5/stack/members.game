@@ -1,0 +1,3 @@
+# what keel builds against, each from its road at this ref; keel's
+# go.mod finds it beside keel, as members sit in a stack checkout
+puzzlemouth main

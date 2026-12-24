@@ -1,0 +1,39 @@
+fingerprint 2
+commit 1a6cdbae3ec8d8ce0b4a12d69860948a1c394a2c
+tree 8a3de5af713d6c4e2b979784b9460ae08051236b
+dirty false
+package cmd/fence code 863 tests 1167 statements 348 covered 345 coverage 99.1 declared 36 packages-passed 1
+package cmd/keel code 7371 tests 11670 statements 2501 covered 2469 coverage 98.7 declared 289 packages-passed 1
+package config code 156 tests 145 statements 44 covered 39 coverage 88.6 declared 8 packages-passed 1
+package digest code 1073 tests 1453 statements 377 covered 372 coverage 98.7 declared 41 packages-passed 1
+package fence code 1392 tests 1208 statements 537 covered 495 coverage 92.2 declared 45 packages-passed 1
+package handoff code 688 tests 1098 statements 254 covered 253 coverage 99.6 declared 36 packages-passed 1
+package homes code 1502 tests 2573 statements 594 covered 582 coverage 98.0 declared 88 packages-passed 1
+package internal/disk code 87 tests 59 statements 31 covered 31 coverage 100.0 declared 1 packages-passed 1
+package internal/testhome code 47 tests 60 statements 12 covered 12 coverage 100.0 declared 3 packages-passed 1
+package ledger code 281 tests 267 statements 100 covered 86 coverage 86.0 declared 9 packages-passed 1
+package ollama code 191 tests 356 statements 57 covered 56 coverage 98.2 declared 18 packages-passed 1
+package selectors code 241 tests 171 statements 39 covered 36 coverage 92.3 declared 9 packages-passed 1
+package themes code 356 tests 551 statements 139 covered 134 coverage 96.4 declared 16 packages-passed 1
+package transcript code 1029 tests 1825 statements 371 covered 347 coverage 93.5 declared 62 packages-passed 1
+package transcript/iomock code 50 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
+package windows code 687 tests 976 statements 213 covered 207 coverage 97.2 declared 35 packages-passed 1
+total code 16014 tests 23579 statements 5617 covered 5464 coverage 97.3 declared 696 packages-passed 15 packages 16
+sha256 573f0de2b4f4e8320d401483dc0cb05680a49f3ebe20651292138f3cdae2d2e9
+
+unhashed
+timing cmd/fence 1.454s
+timing cmd/keel 58.755s
+timing config 0.243s
+timing digest 0.528s
+timing fence 0.506s
+timing handoff 0.285s
+timing homes 13.584s
+timing internal/disk 0.174s
+timing internal/testhome 0.184s
+timing ledger 0.180s
+timing ollama 2.265s
+timing selectors 0.154s
+timing themes 0.169s
+timing transcript 0.393s
+timing windows 0.242s

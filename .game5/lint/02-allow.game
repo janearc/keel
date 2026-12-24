@@ -1,0 +1,16 @@
+allow README.md rows
+allow cmd/keel/README.md rows
+allow handoff/README.md rows
+allow homes/README.md rows
+allow ledger/README.md rows
+allow ollama/README.md rows
+allow selectors/README.md rows
+allow transcript/README.md rows
+allow windows/README.md rows
+allow selectors/README.md exclaim
+# firehouse marks the banner and the closing picture with html comments.
+allow README.md exclaim
+allow fence/README.md rows
+
+# a go:generate directive is one line and cannot be wrapped.
+allow transcript/generate.go width
